@@ -116,7 +116,7 @@ Las fotos se achican en el navegador antes de subirlas (WebP de hasta 1600 px, e
 
 ## Pruebas
 
-**Base de datos** (25 verificaciones de permisos, stock, validaciones y anti-spam). Necesita un Postgres 15+ local; crea y borra una base temporal:
+**Base de datos** (44 verificaciones de permisos, stock, validaciones y anti-spam). Necesita un Postgres 15+ local; crea y borra una base temporal:
 
 ```bash
 PGHOST=localhost PGUSER=postgres npm run test:db
