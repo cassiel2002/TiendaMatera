@@ -1,26 +1,71 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Paleta "monte riojano": verde gris de jarilla, madera de algarrobo,
+ * cuero (el marrón de la marca, #8B4513) y yerba para las acciones.
+ */
+@theme {
+  --color-monte: #eceee3;       /* fondo */
+  --color-papel: #f8f8f3;       /* superficies */
+  --color-arcilla: #d9cdb8;     /* bordes, fondo de fotos */
+  --color-arcilla-claro: #e8e0d2;
+  --color-algarrobo: #2a1c12;   /* texto */
+  --color-tierra: #6b5e52;      /* texto secundario */
+  --color-cuero: #8b4513;       /* marca, precios */
+  --color-yerba: #4f5b26;       /* acción principal */
+  --color-yerba-oscuro: #3d4719;
+  --color-alerta: #a3321b;
+
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-foto: 1.25rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-monte);
+  color: var(--color-algarrobo);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--color-cuero);
+  color: var(--color-papel);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cuero);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Números de precios alineados */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
