@@ -9,6 +9,7 @@ import { toUserMessage } from "@/lib/errors";
 import { getSupabase, isSupabaseConfigured } from "@/lib/supabase";
 import { Button, cn, Field, Input, Spinner } from "@/components/ui/primitives";
 import { Toaster } from "./toaster";
+import { LogoFull, LogoIcon } from "@/components/shop/brand-logo";
 
 const nav = [
   { href: "/admin/", label: "Resumen" },
@@ -58,18 +59,21 @@ function AdminShell({ email, children }: { email: string; children: ReactNode })
   const normalized = pathname.endsWith("/") ? pathname : `${pathname}/`;
 
   return (
-    <div className="min-h-dvh bg-monte md:grid md:grid-cols-[15rem_1fr]">
-      <aside className="border-b border-arcilla bg-papel md:sticky md:top-0 md:h-dvh md:border-b-0 md:border-r">
+    <div className="min-h-dvh bg-cream md:grid md:grid-cols-[15rem_1fr]">
+      <aside className="border-b border-line bg-paper md:sticky md:top-0 md:h-dvh md:border-b-0 md:border-r">
         <div className="flex items-center justify-between px-5 py-4 md:block">
-          <p className="font-display text-lg font-bold">Panel del Rincón</p>
-          <p className="hidden truncate text-sm text-tierra md:block">{email}</p>
+          <p className="flex items-center gap-2 font-display text-lg font-bold text-plum">
+            <LogoIcon size={32} />
+            Panel del Rincón
+          </p>
+          <p className="hidden truncate text-sm text-muted md:block">{email}</p>
           <button
             type="button"
             onClick={async () => {
               await getSupabase().auth.signOut();
               qc.clear();
             }}
-            className="rounded-lg px-3 py-2 text-sm text-tierra hover:bg-arcilla-claro md:hidden"
+            className="rounded-lg px-3 py-2 text-sm text-muted hover:bg-blush md:hidden"
           >
             Salir
           </button>
@@ -84,7 +88,7 @@ function AdminShell({ email, children }: { email: string; children: ReactNode })
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "shrink-0 rounded-lg px-3 py-2 text-sm font-semibold transition-colors",
-                  active ? "bg-algarrobo text-papel" : "text-algarrobo hover:bg-arcilla-claro",
+                  active ? "bg-plum text-paper" : "text-ink hover:bg-blush",
                 )}
               >
                 {item.label}
@@ -93,7 +97,7 @@ function AdminShell({ email, children }: { email: string; children: ReactNode })
           })}
         </nav>
         <div className="hidden flex-col gap-1 px-3 md:flex">
-          <Link href="/" className="rounded-lg px-3 py-2 text-sm text-tierra hover:bg-arcilla-claro">
+          <Link href="/" className="rounded-lg px-3 py-2 text-sm text-muted hover:bg-blush">
             Ver la tienda
           </Link>
           <button
@@ -102,7 +106,7 @@ function AdminShell({ email, children }: { email: string; children: ReactNode })
               await getSupabase().auth.signOut();
               qc.clear();
             }}
-            className="rounded-lg px-3 py-2 text-left text-sm text-tierra hover:bg-arcilla-claro"
+            className="rounded-lg px-3 py-2 text-left text-sm text-muted hover:bg-blush"
           >
             Salir
           </button>
@@ -130,10 +134,11 @@ function LoginForm() {
   }
 
   return (
-    <div className="grid min-h-dvh place-items-center bg-monte px-5">
-      <form onSubmit={onSubmit} className="w-full max-w-sm rounded-2xl bg-papel p-8 ring-1 ring-arcilla">
-        <h1 className="text-3xl font-bold">Panel del Rincón</h1>
-        <p className="mt-2 text-sm text-tierra">Ingresá con tu usuario de administración.</p>
+    <div className="grid min-h-dvh place-items-center bg-cream px-5">
+      <form onSubmit={onSubmit} className="w-full max-w-sm rounded-brand bg-paper p-8 shadow-[var(--shadow-brand)] ring-1 ring-line">
+        <LogoFull className="mx-auto mb-4 h-auto w-28 rounded-xl" priority />
+        <h1 className="text-center text-3xl">Panel del Rincón</h1>
+        <p className="mt-2 text-center text-sm text-muted">Ingresá con tu usuario de administración.</p>
         <div className="mt-6 flex flex-col gap-4">
           <Field label="Email">
             {(id) => (
@@ -168,10 +173,10 @@ function LoginForm() {
 
 function Centered({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="grid min-h-dvh place-items-center bg-monte px-5">
+    <div className="grid min-h-dvh place-items-center bg-cream px-5">
       <div className="max-w-md text-center">
         <p className="font-display text-2xl font-bold">{title}</p>
-        <div className="mt-3 flex flex-col items-center text-tierra">{children}</div>
+        <div className="mt-3 flex flex-col items-center text-muted">{children}</div>
       </div>
     </div>
   );

@@ -17,7 +17,7 @@ export interface WhatsAppOrder {
 
 export function buildOrderMessage(order: WhatsAppOrder): string {
   const lines: string[] = [];
-  lines.push(`¡Hola! Quiero hacer este pedido en la tienda del ${siteConfig.name} 🧉`);
+  lines.push(`¡Hola! Quiero hacer este pedido en la tienda de ${siteConfig.name} 🧉`);
   if (order.code) lines.push(`Pedido: *${order.code}*`);
   lines.push("");
   for (const item of order.items) {

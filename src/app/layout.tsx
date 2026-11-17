@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/bricolage-grotesque/standard.css";
-import "@fontsource-variable/instrument-sans/index.css";
+import "@fontsource-variable/fredoka/index.css";
+import "@fontsource-variable/nunito/index.css";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 import { siteConfig } from "@/lib/config";
@@ -20,15 +20,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_AR",
     siteName: siteConfig.name,
-    title: `${siteConfig.shopName} del ${siteConfig.name}`,
+    title: `${siteConfig.shopName} de ${siteConfig.name}`,
     description,
     url: `${siteConfig.basePath}/`,
+    images: [{ url: `${siteConfig.basePath}/og.png`, width: 1200, height: 630, alt: siteConfig.name }],
   },
-  twitter: { card: "summary" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#8B4513",
+  themeColor: "#EE6A2A",
   width: "device-width",
   initialScale: 1,
 };

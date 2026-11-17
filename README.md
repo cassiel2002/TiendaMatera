@@ -2,7 +2,7 @@
 
 Catálogo con carrito que arma el pedido y lo manda por WhatsApp, más un panel de administración. Vive en `rinconmate.com.ar/productos`.
 
-- **Frontend:** Next.js 16 (App Router) con export estático, Tailwind 4, Motion (animaciones) y Lenis (scroll suave).
+- **Frontend:** Next.js 16 (App Router) con export estático, Tailwind 4, Motion (animaciones) y Lenis (scroll suave). Usa el logo, los colores y las tipografías (Fredoka + Nunito) de rinconmate.com.ar.
 - **Backend:** Supabase (Postgres + Auth + Storage). No hace falta otro servidor.
 - **Hosting:** cualquier hosting estático. En Hostinger Premium se sube la carpeta `out/` a `public_html/productos/`.
 
@@ -139,7 +139,7 @@ src/
   store/cart.ts    carrito (se guarda en el navegador)
 ```
 
-Para cambiar textos de entrega, dirección u horario: `src/lib/config.ts`. Colores y tipografías: `src/app/globals.css`.
+Para cambiar textos de entrega, dirección u horario: `src/lib/config.ts`. Colores (copiados de la web principal) y tipografías: `src/app/globals.css`. Logo: `src/assets/logo.webp` (y el recorte circular `logo-icon.webp`).
 
 ## Agregar Mercado Pago más adelante
 

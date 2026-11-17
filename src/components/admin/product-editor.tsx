@@ -184,11 +184,11 @@ function ProductForm({ product }: { product: AdminProduct | null }) {
   return (
     <>
       <PageTitle title={id ? form.name || "Producto" : "Nuevo producto"}>
-        <Link href="/admin/productos/" className="rounded-full px-4 py-2 text-sm font-semibold hover:bg-arcilla-claro">
+        <Link href="/admin/productos/" className="rounded-full px-4 py-2 text-sm font-semibold hover:bg-blush">
           Volver
         </Link>
         {product?.is_active && (
-          <Link href={`/producto/?p=${product.slug}`} className="rounded-full px-4 py-2 text-sm font-semibold hover:bg-arcilla-claro">
+          <Link href={`/producto/?p=${product.slug}`} className="rounded-full px-4 py-2 text-sm font-semibold hover:bg-blush">
             Ver en la tienda
           </Link>
         )}
@@ -295,16 +295,16 @@ function ProductForm({ product }: { product: AdminProduct | null }) {
 
           <div className="flex flex-wrap gap-6">
             <label className="flex items-center gap-2 text-sm font-semibold">
-              <input type="checkbox" checked={form.is_active} onChange={(e) => set("is_active", e.target.checked)} className="size-5 accent-yerba" />
+              <input type="checkbox" checked={form.is_active} onChange={(e) => set("is_active", e.target.checked)} className="size-5 accent-orange" />
               Visible en la tienda
             </label>
             <label className="flex items-center gap-2 text-sm font-semibold">
-              <input type="checkbox" checked={form.is_featured} onChange={(e) => set("is_featured", e.target.checked)} className="size-5 accent-yerba" />
+              <input type="checkbox" checked={form.is_featured} onChange={(e) => set("is_featured", e.target.checked)} className="size-5 accent-orange" />
               Destacado
             </label>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 border-t border-arcilla pt-5">
+          <div className="flex flex-wrap items-center gap-3 border-t border-line pt-5">
             <Button type="submit" size="lg" loading={save.isPending}>
               {id ? "Guardar cambios" : "Crear producto"}
             </Button>
@@ -331,7 +331,7 @@ function ProductForm({ product }: { product: AdminProduct | null }) {
           {product ? (
             <ImagesManager product={product} />
           ) : (
-            <div className="rounded-2xl bg-papel p-5 text-sm text-tierra ring-1 ring-arcilla">
+            <div className="rounded-brand bg-paper p-5 text-sm text-muted ring-1 ring-line">
               Guardá el producto para poder subirle fotos.
             </div>
           )}
@@ -377,38 +377,38 @@ function ImagesManager({ product }: { product: AdminProduct }) {
   }
 
   return (
-    <section aria-labelledby="fotos-title" className="rounded-2xl bg-papel p-5 ring-1 ring-arcilla">
+    <section aria-labelledby="fotos-title" className="rounded-brand bg-paper p-5 ring-1 ring-line">
       <h2 id="fotos-title" className="font-sans text-base font-semibold tracking-normal">
         Fotos
       </h2>
-      <p className="mt-1 text-sm text-tierra">La primera es la portada. Se achican solas antes de subir.</p>
+      <p className="mt-1 text-sm text-muted">La primera es la portada. Se achican solas antes de subir.</p>
 
       {images.length > 0 && (
         <ul className="mt-4 grid grid-cols-2 gap-3">
           {images.map((img, i) => (
             <li key={img.id} className="flex flex-col gap-2">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-arcilla-claro">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-blush">
                 <ProductImage path={img.path} alt={img.alt || product.name} sizes="180px" />
                 {i === 0 && (
-                  <span className="absolute left-2 top-2 rounded-full bg-algarrobo px-2 py-0.5 text-xs font-semibold text-papel">Portada</span>
+                  <span className="absolute left-2 top-2 rounded-full bg-plum px-2 py-0.5 text-xs font-semibold text-paper">Portada</span>
                 )}
               </div>
               <div className="flex justify-between text-sm">
                 <span className="flex gap-1">
-                  <button type="button" onClick={() => move(i, -1)} disabled={i === 0} className="rounded px-2 hover:bg-arcilla-claro disabled:opacity-30" aria-label="Mover antes">
+                  <button type="button" onClick={() => move(i, -1)} disabled={i === 0} className="rounded px-2 hover:bg-blush disabled:opacity-30" aria-label="Mover antes">
                     ←
                   </button>
                   <button
                     type="button"
                     onClick={() => move(i, 1)}
                     disabled={i === images.length - 1}
-                    className="rounded px-2 hover:bg-arcilla-claro disabled:opacity-30"
+                    className="rounded px-2 hover:bg-blush disabled:opacity-30"
                     aria-label="Mover después"
                   >
                     →
                   </button>
                 </span>
-                <button type="button" onClick={() => onRemove(img)} className="text-tierra hover:text-alerta">
+                <button type="button" onClick={() => onRemove(img)} className="text-muted hover:text-alerta">
                   Borrar
                 </button>
               </div>
@@ -428,7 +428,7 @@ function ImagesManager({ product }: { product: AdminProduct }) {
       />
       <label
         htmlFor="product-photos"
-        className="mt-4 flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-arcilla px-4 py-8 text-center hover:border-cuero"
+        className="mt-4 flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-line px-4 py-8 text-center hover:border-orange-ink"
       >
         {upload.isPending ? (
           <>
@@ -438,7 +438,7 @@ function ImagesManager({ product }: { product: AdminProduct }) {
         ) : (
           <>
             <span className="font-semibold">Subir fotos</span>
-            <span className="text-sm text-tierra">JPG, PNG o WebP, hasta 10 por vez</span>
+            <span className="text-sm text-muted">JPG, PNG o WebP, hasta 10 por vez</span>
           </>
         )}
       </label>

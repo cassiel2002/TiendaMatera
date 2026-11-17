@@ -193,13 +193,13 @@ export function Checkout() {
     return (
       <div className="mx-auto max-w-xl px-5 pt-16">
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-          <h1 className="text-5xl font-extrabold">¡Pedido armado!</h1>
+          <h1 className="text-5xl font-bold">¡Pedido armado!</h1>
           {sent.code && (
             <p className="mt-4 text-lg">
               Tu número de pedido es <strong className="tabular">{sent.code}</strong>.
             </p>
           )}
-          <p className="mt-2 text-tierra">
+          <p className="mt-2 text-muted">
             Te abrimos WhatsApp con el detalle. Mandá el mensaje y te respondemos para coordinar la entrega y el pago.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -222,8 +222,8 @@ export function Checkout() {
   if (items.length === 0) {
     return (
       <div className="mx-auto max-w-xl px-5 pt-16">
-        <h1 className="text-5xl font-extrabold">Tu pedido está vacío</h1>
-        <p className="mt-3 text-tierra">Agregá productos desde el catálogo y volvé acá para enviarlo.</p>
+        <h1 className="text-5xl font-bold">Tu pedido está vacío</h1>
+        <p className="mt-3 text-muted">Agregá productos desde el catálogo y volvé acá para enviarlo.</p>
         <Link href="/" className={buttonClass("primary", "lg", "mt-8")}>
           Ver el catálogo
         </Link>
@@ -233,14 +233,14 @@ export function Checkout() {
 
   return (
     <div className="mx-auto max-w-6xl px-5 pt-10">
-      <h1 className="text-5xl font-extrabold sm:text-6xl">Tu pedido</h1>
-      <p className="mt-3 max-w-xl text-tierra">
+      <h1 className="text-5xl font-bold sm:text-6xl">Tu pedido</h1>
+      <p className="mt-3 max-w-xl text-muted">
         Revisá los productos, dejanos tus datos y te abrimos WhatsApp con todo listo para enviar. Por ahora no se paga
         en la web.
       </p>
 
       {changes && (
-        <p role="status" className="mt-6 max-w-2xl rounded-xl bg-arcilla-claro px-4 py-3 text-sm">
+        <p role="status" className="mt-6 max-w-2xl rounded-xl bg-blush px-4 py-3 text-sm">
           {changes}
         </p>
       )}
@@ -250,19 +250,19 @@ export function Checkout() {
           <h2 id="items-title" className="sr-only">
             Productos
           </h2>
-          <ul className="divide-y divide-arcilla border-y border-arcilla">
+          <ul className="divide-y divide-line border-y border-line">
             {items.map((item) => (
               <li key={item.productId} className="flex gap-4 py-5">
                 <Link
                   href={`/producto/?p=${encodeURIComponent(item.slug)}`}
-                  className="relative size-24 shrink-0 overflow-hidden rounded-2xl bg-arcilla-claro"
+                  className="relative size-24 shrink-0 overflow-hidden rounded-brand bg-blush"
                 >
                   <ProductImage path={item.imagePath} alt={item.name} sizes="96px" />
                 </Link>
                 <div className="flex flex-1 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <p className="font-semibold">{item.name}</p>
-                    <p className="tabular text-sm text-tierra">{formatPrice(item.price)} c/u</p>
+                    <p className="tabular text-sm text-muted">{formatPrice(item.price)} c/u</p>
                   </div>
                   <div className="flex items-center gap-4">
                     <QuantityStepper
@@ -275,7 +275,7 @@ export function Checkout() {
                     <button
                       type="button"
                       onClick={() => remove(item.productId)}
-                      className="text-sm text-tierra hover:text-alerta"
+                      className="text-sm text-muted hover:text-alerta"
                       aria-label={`Quitar ${item.name}`}
                     >
                       Quitar
@@ -286,10 +286,10 @@ export function Checkout() {
             ))}
           </ul>
           <div className="mt-5 flex items-baseline justify-between">
-            <span className="text-tierra">Total estimado</span>
+            <span className="text-muted">Total estimado</span>
             <span className="tabular font-display text-3xl font-bold">{formatPrice(subtotal)}</span>
           </div>
-          <p className="mt-1 text-sm text-tierra">El envío, si corresponde, se coordina aparte.</p>
+          <p className="mt-1 text-sm text-muted">El envío, si corresponde, se coordina aparte.</p>
         </section>
 
         <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5" aria-labelledby="datos-title">
@@ -345,8 +345,8 @@ export function Checkout() {
                 <label
                   key={o.value}
                   className={cn(
-                    "flex cursor-pointer gap-3 rounded-xl bg-papel p-4 ring-1 ring-inset transition-colors",
-                    form.delivery_method === o.value ? "ring-2 ring-cuero" : "ring-arcilla hover:ring-algarrobo/40",
+                    "flex cursor-pointer gap-3 rounded-xl bg-paper p-4 ring-1 ring-inset transition-colors",
+                    form.delivery_method === o.value ? "bg-blush-soft ring-2 ring-orange" : "ring-line hover:bg-blush-soft",
                   )}
                 >
                   <input
@@ -355,11 +355,11 @@ export function Checkout() {
                     value={o.value}
                     checked={form.delivery_method === o.value}
                     onChange={() => update("delivery_method", o.value)}
-                    className="mt-1 accent-cuero"
+                    className="mt-1 accent-orange"
                   />
                   <span>
                     <span className="block font-semibold">{o.label}</span>
-                    <span className="block text-sm text-tierra">{o.detail}</span>
+                    <span className="block text-sm text-muted">{o.detail}</span>
                   </span>
                 </label>
               ))}
@@ -390,7 +390,7 @@ export function Checkout() {
                   key={o.value || "none"}
                   className={cn(
                     "cursor-pointer rounded-full px-4 py-2 text-sm font-semibold ring-1 ring-inset transition-colors",
-                    form.payment_method === o.value ? "bg-algarrobo text-papel ring-algarrobo" : "bg-papel ring-arcilla",
+                    form.payment_method === o.value ? "bg-plum text-white ring-plum" : "bg-paper text-plum ring-line hover:bg-blush",
                   )}
                 >
                   <input

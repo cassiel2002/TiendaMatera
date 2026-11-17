@@ -16,11 +16,10 @@ type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 type ButtonSize = "sm" | "md" | "lg";
 
 const buttonVariants: Record<ButtonVariant, string> = {
-  primary: "bg-yerba text-papel hover:bg-yerba-oscuro disabled:bg-yerba/50",
-  secondary:
-    "bg-papel text-algarrobo ring-1 ring-inset ring-arcilla hover:ring-algarrobo/40 disabled:text-tierra/60",
-  ghost: "text-algarrobo hover:bg-arcilla-claro disabled:text-tierra/60",
-  danger: "bg-alerta text-papel hover:bg-alerta/90 disabled:bg-alerta/50",
+  primary: "bg-orange text-white shadow-[0_6px_16px_-6px_rgba(238,106,42,0.6)] hover:bg-orange-ink disabled:bg-orange/50 disabled:shadow-none",
+  secondary: "bg-blush text-plum hover:bg-[#f6cfdd] disabled:text-muted/60",
+  ghost: "text-ink hover:bg-blush disabled:text-muted/60",
+  danger: "bg-alerta text-white hover:bg-alerta/90 disabled:bg-alerta/50",
 };
 
 const buttonSizes: Record<ButtonSize, string> = {
@@ -31,7 +30,7 @@ const buttonSizes: Record<ButtonSize, string> = {
 
 export function buttonClass(variant: ButtonVariant = "primary", size: ButtonSize = "md", extra?: string) {
   return cn(
-    "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors disabled:cursor-not-allowed",
+    "inline-flex items-center justify-center gap-2 rounded-full font-display font-semibold tracking-wide transition-colors disabled:cursor-not-allowed",
     buttonVariants[variant],
     buttonSizes[size],
     extra,
@@ -73,7 +72,7 @@ export function Spinner({ className }: { className?: string }) {
 }
 
 const fieldBase =
-  "w-full rounded-xl bg-papel px-4 text-algarrobo ring-1 ring-inset ring-arcilla placeholder:text-tierra/70 focus:outline-none focus:ring-2 focus:ring-cuero aria-[invalid=true]:ring-alerta disabled:opacity-60";
+  "w-full rounded-xl bg-paper px-4 text-ink ring-1 ring-inset ring-line placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-orange aria-[invalid=true]:ring-alerta disabled:opacity-60";
 
 interface FieldProps {
   label: string;
@@ -95,7 +94,7 @@ export function Field({ label, hint, error, children, className }: FieldProps) {
       </label>
       {children(id, describedBy)}
       {hintId && (
-        <p id={hintId} className="text-sm text-tierra">
+        <p id={hintId} className="text-sm text-muted">
           {hint}
         </p>
       )}
@@ -144,14 +143,14 @@ export function QuantityStepper({
   size?: "sm" | "md";
 }) {
   const btn = cn(
-    "grid place-items-center rounded-full text-lg font-semibold transition-colors hover:bg-arcilla-claro disabled:opacity-35 disabled:hover:bg-transparent",
+    "grid place-items-center rounded-full text-lg font-semibold transition-colors hover:bg-blush disabled:opacity-35 disabled:hover:bg-transparent",
     size === "sm" ? "size-8" : "size-10",
   );
   return (
     <div
       role="group"
       aria-label={`Cantidad de ${label}`}
-      className="inline-flex items-center rounded-full bg-papel ring-1 ring-inset ring-arcilla"
+      className="inline-flex items-center rounded-full bg-paper text-plum ring-1 ring-inset ring-line"
     >
       <button type="button" className={btn} onClick={() => onChange(value - 1)}
         disabled={value <= min}

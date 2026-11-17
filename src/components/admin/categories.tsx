@@ -22,14 +22,14 @@ export function Categories() {
           ) : isLoading ? (
             <Spinner className="size-6" />
           ) : data?.length === 0 ? (
-            <p className="text-tierra">Todavía no hay categorías. Creá la primera (por ejemplo: Mates, Bombillas, Termos).</p>
+            <p className="text-muted">Todavía no hay categorías. Creá la primera (por ejemplo: Mates, Bombillas, Termos).</p>
           ) : (
             <ul className="flex flex-col gap-3">
               {data?.map((c) => <CategoryRow key={c.id} category={c} />)}
             </ul>
           )}
         </section>
-        <section aria-labelledby="new-cat" className="rounded-2xl bg-papel p-5 ring-1 ring-arcilla">
+        <section aria-labelledby="new-cat" className="rounded-brand bg-paper p-5 ring-1 ring-line">
           <h2 id="new-cat" className="font-sans text-base font-semibold tracking-normal">
             Nueva categoría
           </h2>
@@ -108,7 +108,7 @@ function CategoryForm({ category, position, onDone }: { category?: Category; pos
           {(id) => <Input id={id} type="number" value={order} onChange={(e) => setOrder(e.target.value)} />}
         </Field>
         <label className="flex h-12 items-center gap-2 text-sm font-semibold">
-          <input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} className="size-5 accent-yerba" />
+          <input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} className="size-5 accent-orange" />
           Visible
         </label>
       </div>
@@ -138,20 +138,20 @@ function CategoryRow({ category }: { category: Category }) {
 
   if (editing) {
     return (
-      <li className="rounded-2xl bg-papel p-5 ring-1 ring-arcilla">
+      <li className="rounded-brand bg-paper p-5 ring-1 ring-line">
         <CategoryForm category={category} onDone={() => setEditing(false)} />
       </li>
     );
   }
 
   return (
-    <li className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-papel px-5 py-4 ring-1 ring-arcilla">
+    <li className="flex flex-wrap items-center justify-between gap-3 rounded-brand bg-paper px-5 py-4 ring-1 ring-line">
       <div>
         <p className="font-semibold">
           {category.name}
-          {!category.is_active && <span className="ml-2 text-sm font-normal text-tierra">(oculta)</span>}
+          {!category.is_active && <span className="ml-2 text-sm font-normal text-muted">(oculta)</span>}
         </p>
-        <p className="text-sm text-tierra">
+        <p className="text-sm text-muted">
           /{category.slug}, orden {category.position}
         </p>
       </div>

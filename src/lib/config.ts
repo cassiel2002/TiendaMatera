@@ -3,7 +3,7 @@ import type { DeliveryMethod, OrderChannel, OrderStatus, PaymentMethod, PaymentS
 // Las variables NEXT_PUBLIC_* se incrustan en el build: hay que leerlas con
 // acceso directo (process.env.NOMBRE) para que Next las reemplace.
 export const siteConfig = {
-  name: "Rincón del Mate",
+  name: "El Rincón del Mate",
   shopName: "Tienda matera",
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://rinconmate.com.ar").replace(/\/$/, ""),
   basePath: process.env.NEXT_PUBLIC_BASE_PATH ?? "/productos",

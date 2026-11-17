@@ -21,10 +21,10 @@ const tabs: { key: OrderStatus | "all"; label: string }[] = [
 ];
 
 const statusStyle: Record<OrderStatus, string> = {
-  pending: "bg-cuero/15 text-cuero",
-  confirmed: "bg-yerba/15 text-yerba-oscuro",
-  completed: "bg-algarrobo/10 text-algarrobo",
-  cancelled: "bg-tierra/10 text-tierra line-through",
+  pending: "bg-orange/15 text-orange-ink",
+  confirmed: "bg-leaf/15 text-leaf",
+  completed: "bg-plum/10 text-plum",
+  cancelled: "bg-muted/10 text-muted line-through",
 };
 
 // Transiciones permitidas (mismas reglas que set_order_status en la base)
@@ -69,7 +69,7 @@ export function Orders() {
             }}
             className={cn(
               "shrink-0 rounded-full px-4 py-2 text-sm font-semibold",
-              tab === t.key ? "bg-algarrobo text-papel" : "bg-papel ring-1 ring-inset ring-arcilla hover:ring-algarrobo/40",
+              tab === t.key ? "bg-plum text-paper" : "bg-paper ring-1 ring-inset ring-line hover:ring-plum/40",
             )}
           >
             {t.label}
@@ -82,7 +82,7 @@ export function Orders() {
       ) : isLoading ? (
         <Spinner className="size-6" />
       ) : data && data.orders.length === 0 ? (
-        <p className="text-tierra">
+        <p className="text-muted">
           {tab === "pending" ? "No hay pedidos esperando confirmación." : "No hay pedidos en este estado."}
         </p>
       ) : (
@@ -93,7 +93,7 @@ export function Orders() {
               <Button variant="secondary" size="sm" disabled={page === 0} onClick={() => setPage((p) => p - 1)}>
                 Anteriores
               </Button>
-              <span className="tabular text-sm text-tierra">
+              <span className="tabular text-sm text-muted">
                 Página {page + 1} de {pages}
               </span>
               <Button variant="secondary" size="sm" disabled={page + 1 >= pages} onClick={() => setPage((p) => p + 1)}>
@@ -126,7 +126,7 @@ function OrderCard({ order }: { order: Order }) {
   }
 
   return (
-    <article className="rounded-2xl bg-papel ring-1 ring-arcilla">
+    <article className="rounded-brand bg-paper ring-1 ring-line">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -137,18 +137,18 @@ function OrderCard({ order }: { order: Order }) {
         <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-semibold", statusStyle[order.status])}>
           {statusLabels[order.status]}
         </span>
-        <span className="text-sm text-tierra">{channelLabels[order.channel]}</span>
+        <span className="text-sm text-muted">{channelLabels[order.channel]}</span>
         <span className="min-w-0 flex-1 truncate text-sm">{order.customer_name ?? "Sin nombre"}</span>
-        <span className="text-sm text-tierra">{formatDateTime(order.created_at)}</span>
+        <span className="text-sm text-muted">{formatDateTime(order.created_at)}</span>
         <span className="tabular w-28 text-right font-display text-lg font-bold">{formatPrice(order.total)}</span>
       </button>
 
       {open && (
-        <div className="grid gap-6 border-t border-arcilla px-5 py-5 lg:grid-cols-[1.3fr_1fr]">
+        <div className="grid gap-6 border-t border-line px-5 py-5 lg:grid-cols-[1.3fr_1fr]">
           <div>
             <table className="tabular w-full text-sm">
               <caption className="sr-only">Productos del pedido</caption>
-              <thead className="text-left text-tierra">
+              <thead className="text-left text-muted">
                 <tr>
                   <th className="pb-2 font-medium">Producto</th>
                   <th className="pb-2 text-right font-medium">Cant.</th>
@@ -158,7 +158,7 @@ function OrderCard({ order }: { order: Order }) {
               </thead>
               <tbody>
                 {order.order_items.map((i) => (
-                  <tr key={i.id} className="border-t border-arcilla">
+                  <tr key={i.id} className="border-t border-line">
                     <td className="py-2">{i.product_name}</td>
                     <td className="py-2 text-right">{i.quantity}</td>
                     <td className="py-2 text-right">{formatPrice(i.unit_price)}</td>
@@ -168,14 +168,14 @@ function OrderCard({ order }: { order: Order }) {
               </tbody>
               <tfoot>
                 {Number(order.discount) > 0 && (
-                  <tr className="border-t border-arcilla text-tierra">
+                  <tr className="border-t border-line text-muted">
                     <td className="py-2" colSpan={3}>
                       Descuento
                     </td>
                     <td className="py-2 text-right">−{formatPrice(order.discount)}</td>
                   </tr>
                 )}
-                <tr className="border-t border-arcilla font-semibold">
+                <tr className="border-t border-line font-semibold">
                   <td className="py-2" colSpan={3}>
                     Total ({units} u.)
                   </td>
@@ -189,13 +189,13 @@ function OrderCard({ order }: { order: Order }) {
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
               {order.customer_phone && (
                 <>
-                  <dt className="text-tierra">WhatsApp</dt>
+                  <dt className="text-muted">WhatsApp</dt>
                   <dd>
                     <a
                       href={customerWhatsappUrl(order.customer_phone)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold text-yerba underline underline-offset-4"
+                      className="font-semibold text-orange-ink underline underline-offset-4"
                     >
                       {order.customer_phone}
                     </a>
@@ -204,23 +204,23 @@ function OrderCard({ order }: { order: Order }) {
               )}
               {order.delivery_method && (
                 <>
-                  <dt className="text-tierra">Entrega</dt>
+                  <dt className="text-muted">Entrega</dt>
                   <dd>{deliveryLabels[order.delivery_method]}</dd>
                 </>
               )}
               {order.delivery_address && (
                 <>
-                  <dt className="text-tierra">Dirección</dt>
+                  <dt className="text-muted">Dirección</dt>
                   <dd>{order.delivery_address}</dd>
                 </>
               )}
-              <dt className="text-tierra">Pago</dt>
+              <dt className="text-muted">Pago</dt>
               <dd>
                 {order.payment_method ? paymentLabels[order.payment_method] : "A definir"} ({paymentStatusLabels[order.payment_status].toLowerCase()})
               </dd>
               {order.notes && (
                 <>
-                  <dt className="text-tierra">Nota</dt>
+                  <dt className="text-muted">Nota</dt>
                   <dd className="whitespace-pre-line">{order.notes}</dd>
                 </>
               )}
@@ -264,7 +264,7 @@ function OrderCard({ order }: { order: Order }) {
             )}
 
             {nextActions[order.status].length > 0 && (
-              <div className="flex flex-wrap gap-2 border-t border-arcilla pt-4">
+              <div className="flex flex-wrap gap-2 border-t border-line pt-4">
                 {confirming ? (
                   <>
                     <p className="w-full text-sm">

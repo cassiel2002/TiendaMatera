@@ -50,8 +50,8 @@ export function Catalog() {
   }
 
   return (
-    <section id="catalogo" aria-labelledby="catalogo-title">
-      <div className="sticky top-16 z-30 border-b border-arcilla/70 bg-monte/90 py-3 backdrop-blur-md">
+    <section id="catalogo" aria-labelledby="catalogo-title" className="scroll-mt-16">
+      <div className="sticky top-16 z-30 border-b border-line bg-cream/90 py-3 backdrop-blur-md">
         <div className="mx-auto max-w-6xl px-5">
           <h2 id="catalogo-title" className="sr-only">
             Catálogo
@@ -78,7 +78,7 @@ export function Catalog() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Buscar"
-                className="h-10 w-full rounded-full bg-papel px-4 text-sm ring-1 ring-inset ring-arcilla placeholder:text-tierra/70 focus:outline-none focus:ring-2 focus:ring-cuero"
+                className="h-10 w-full rounded-full bg-paper px-4 text-sm ring-1 ring-inset ring-line placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-orange-ink"
               />
             </label>
           </div>
@@ -103,7 +103,8 @@ export function Catalog() {
           <>
             {featured.length > 0 && (
               <div className="pt-10">
-                <h3 className="text-3xl font-bold sm:text-4xl">Lo que más sale</h3>
+                <p className="eyebrow">Destacados</p>
+              <h3 className="mt-1 text-3xl sm:text-4xl">Lo que más sale</h3>
                 <Grid>
                   {featured.slice(0, 4).map((p, i) => (
                     <ProductCard key={p.id} product={p} priority={i < 2} />
@@ -114,13 +115,13 @@ export function Catalog() {
 
             <div className="pt-12">
               <div className="flex items-baseline justify-between gap-4">
-                <h3 className="text-3xl font-bold sm:text-4xl">{activeCategory?.name ?? "Todo el catálogo"}</h3>
-                <p className="tabular text-sm text-tierra">
+                <h3 className="text-3xl sm:text-4xl">{activeCategory?.name ?? "Todo el catálogo"}</h3>
+                <p className="tabular text-sm text-muted">
                   {filtered.length} {filtered.length === 1 ? "producto" : "productos"}
                 </p>
               </div>
               {activeCategory?.description && (
-                <p className="mt-2 max-w-2xl text-tierra">{activeCategory.description}</p>
+                <p className="mt-2 max-w-2xl text-muted">{activeCategory.description}</p>
               )}
 
               {filtered.length === 0 ? (
@@ -158,7 +159,7 @@ export function Catalog() {
 
 function Grid({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">{children}</div>
+    <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">{children}</div>
   );
 }
 
@@ -177,8 +178,8 @@ function CategoryChip({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        "h-10 shrink-0 rounded-full px-4 text-sm font-semibold transition-colors",
-        active ? "bg-algarrobo text-papel" : "bg-papel ring-1 ring-inset ring-arcilla hover:ring-algarrobo/40",
+        "h-10 shrink-0 rounded-full px-4 font-display text-[0.95rem] font-semibold transition-colors",
+        active ? "bg-plum text-white" : "bg-paper text-plum ring-1 ring-inset ring-line hover:bg-blush",
       )}
     >
       {children}
@@ -188,9 +189,9 @@ function CategoryChip({
 
 function Notice({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="mx-auto my-16 max-w-xl rounded-2xl bg-papel p-8 ring-1 ring-arcilla">
+    <div className="mx-auto my-16 max-w-xl rounded-brand bg-paper p-8 ring-1 ring-line">
       <p className="font-display text-2xl font-bold">{title}</p>
-      <div className="mt-2 text-tierra">{children}</div>
+      <div className="mt-2 text-muted">{children}</div>
     </div>
   );
 }

@@ -4,32 +4,38 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { siteConfig } from "@/lib/config";
 import { cartCount, useCart } from "@/store/cart";
+import { LogoIcon } from "./brand-logo";
 
 export function Header() {
   const count = useCart((s) => cartCount(s.items));
   const open = useCart((s) => s.open);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-arcilla/70 bg-monte/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
-        <Link href="/" className="group flex items-baseline gap-2" aria-label="Tienda matera, inicio">
-          <span className="whitespace-nowrap font-display text-lg font-bold tracking-tight">{siteConfig.name}</span>
-          <span className="hidden text-sm text-tierra transition-colors group-hover:text-cuero sm:inline">tienda</span>
+    <header className="sticky top-0 z-40 border-b border-line bg-cream/90 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5">
+        <Link href="/" className="flex items-center gap-2.5" aria-label="Tienda del Rincón del Mate, inicio">
+          <LogoIcon size={40} />
+          <span className="leading-tight">
+            <span className="block whitespace-nowrap font-display text-lg font-semibold text-plum">
+              {siteConfig.name}
+            </span>
+            <span className="block font-display text-xs font-medium tracking-wide text-pink">Tienda matera</span>
+          </span>
         </Link>
 
         <nav className="flex items-center gap-1 sm:gap-2" aria-label="Principal">
           <a
-            href={siteConfig.siteUrl}
-            className="hidden rounded-full px-3 py-2 text-sm font-medium text-tierra hover:text-algarrobo sm:block"
+            href={`${siteConfig.siteUrl}/`}
+            className="hidden rounded-full px-3 py-2 font-display text-[0.95rem] font-medium text-ink hover:text-orange-ink md:block"
           >
-            Ir al Rincón
+            Carta
           </a>
           {siteConfig.instagram && (
             <a
               href={`https://instagram.com/${siteConfig.instagram}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden rounded-full px-3 py-2 text-sm font-medium text-tierra hover:text-algarrobo sm:block"
+              className="hidden rounded-full px-3 py-2 font-display text-[0.95rem] font-medium text-ink hover:text-orange-ink md:block"
             >
               Instagram
             </a>
@@ -37,11 +43,11 @@ export function Header() {
           <button
             type="button"
             onClick={open}
-            className="relative inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-algarrobo pl-4 pr-3 text-sm font-semibold text-papel transition-colors hover:bg-cuero"
+            className="relative inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-orange pl-4 pr-2 font-display text-[0.95rem] font-semibold text-white shadow-[0_6px_16px_-6px_rgba(238,106,42,0.6)] transition-colors hover:bg-orange-ink"
             aria-label={`Ver pedido, ${count} ${count === 1 ? "producto" : "productos"}`}
           >
             Tu pedido
-            <span className="relative grid h-6 min-w-6 place-items-center overflow-hidden rounded-full bg-papel px-1.5 text-xs font-bold text-algarrobo tabular">
+            <span className="relative grid h-7 min-w-7 place-items-center overflow-hidden rounded-full bg-white px-1.5 text-sm font-bold text-orange-ink tabular">
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.span
                   key={count}

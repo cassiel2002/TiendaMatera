@@ -15,13 +15,11 @@ export function ProductCard({ product, priority }: { product: Product; priority?
   const soldOut = product.stock <= 0;
   const [first, second] = product.product_images;
   const href = `/producto/?p=${encodeURIComponent(product.slug)}`;
+  const onSale = product.compare_at_price != null && product.compare_at_price > product.price;
 
   return (
-    <article className="group flex flex-col">
-      <Link
-        href={href}
-        className="relative block aspect-[4/5] overflow-hidden rounded-[var(--radius-foto)] bg-arcilla-claro"
-      >
+    <article className="group flex flex-col overflow-hidden rounded-brand bg-paper ring-1 ring-line transition-shadow hover:shadow-[var(--shadow-brand)]">
+      <Link href={href} className="relative block aspect-square overflow-hidden bg-blush-soft">
         <ProductImage
           path={first?.path}
           alt={first?.alt || product.name}
@@ -33,28 +31,30 @@ export function ProductCard({ product, priority }: { product: Product; priority?
             <ProductImage path={second.path} alt="" sizes="(min-width: 1024px) 280px, 50vw" />
           </div>
         )}
-        {soldOut && (
-          <span className="absolute left-3 top-3 rounded-full bg-algarrobo px-3 py-1 text-xs font-semibold text-papel">
+        {soldOut ? (
+          <span className="absolute left-3 top-3 rounded-full bg-ink/85 px-3 py-1 font-display text-xs font-semibold text-white">
             Sin stock
           </span>
-        )}
+        ) : onSale ? (
+          <span className="absolute left-3 top-3 rounded-full bg-orange px-3 py-1 font-display text-xs font-semibold text-white">
+            Oferta
+          </span>
+        ) : null}
       </Link>
 
-      <div className="mt-3 flex flex-1 flex-col gap-1">
-        <h3 className="font-sans text-base font-semibold leading-snug tracking-normal">
-          <Link href={href} className="hover:text-cuero">
+      <div className="flex flex-1 flex-col gap-1 p-4">
+        <h3 className="text-lg font-semibold leading-snug">
+          <Link href={href} className="hover:text-orange-ink">
             {product.name}
           </Link>
         </h3>
-        <p className="tabular flex items-baseline gap-2">
-          <span className="font-display text-xl font-bold text-cuero">{formatPrice(product.price)}</span>
-          {product.compare_at_price && (
-            <s className="text-sm text-tierra">{formatPrice(product.compare_at_price)}</s>
-          )}
+        <p className="tabular flex flex-wrap items-baseline gap-x-2">
+          <span className="font-display text-xl font-bold text-orange-ink">{formatPrice(product.price)}</span>
+          {onSale && <s className="text-sm text-muted">{formatPrice(product.compare_at_price)}</s>}
         </p>
         {!soldOut && product.stock <= LOW_STOCK_THRESHOLD && (
-          <p className="text-sm text-tierra">
-            {product.stock === 1 ? "Queda 1" : `Quedan ${product.stock}`}
+          <p className="text-sm font-semibold text-pink">
+            {product.stock === 1 ? "¡Queda 1!" : `Quedan ${product.stock}`}
           </p>
         )}
         <div className="mt-auto pt-3">
@@ -66,7 +66,13 @@ export function ProductCard({ product, priority }: { product: Product; priority?
               onChange={(q) => setQuantity(product.id, q)}
             />
           ) : (
-            <Button variant="secondary" size="sm" disabled={soldOut} onClick={() => add(product)} className="w-full sm:w-auto">
+            <Button
+              variant={soldOut ? "secondary" : "primary"}
+              size="sm"
+              disabled={soldOut}
+              onClick={() => add(product)}
+              className="w-full"
+            >
               {soldOut ? "Sin stock" : "Agregar"}
             </Button>
           )}
@@ -78,10 +84,12 @@ export function ProductCard({ product, priority }: { product: Product; priority?
 
 export function ProductCardSkeleton() {
   return (
-    <div aria-hidden className="flex flex-col gap-3">
-      <div className="aspect-[4/5] animate-pulse rounded-[var(--radius-foto)] bg-arcilla-claro" />
-      <div className="h-4 w-3/4 animate-pulse rounded bg-arcilla-claro" />
-      <div className="h-5 w-1/3 animate-pulse rounded bg-arcilla-claro" />
+    <div aria-hidden className="overflow-hidden rounded-brand bg-paper ring-1 ring-line">
+      <div className="aspect-square animate-pulse bg-blush-soft" />
+      <div className="space-y-2 p-4">
+        <div className="h-4 w-3/4 animate-pulse rounded bg-blush" />
+        <div className="h-5 w-1/3 animate-pulse rounded bg-blush" />
+      </div>
     </div>
   );
 }

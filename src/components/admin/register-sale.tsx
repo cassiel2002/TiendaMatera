@@ -100,13 +100,13 @@ export function RegisterSale() {
   return (
     <>
       <PageTitle title="Registrar venta" />
-      <p className="-mt-4 mb-8 max-w-2xl text-tierra">
+      <p className="-mt-4 mb-8 max-w-2xl text-muted">
         Para ventas en el local, por Instagram o por WhatsApp que no entraron como pedido web. Se descuenta el stock en el
         momento.
       </p>
 
       {lastSale && (
-        <p role="status" className="mb-6 rounded-xl bg-yerba/10 px-4 py-3 text-sm text-yerba-oscuro">
+        <p role="status" className="mb-6 rounded-xl bg-orange/10 px-4 py-3 text-sm text-orange-ink">
           Última venta: <strong>{lastSale.code}</strong> por {formatPrice(lastSale.total)}.{" "}
           <Link href="/admin/pedidos/" className="underline underline-offset-4">
             Ver ventas
@@ -130,22 +130,22 @@ export function RegisterSale() {
             <Spinner />
           ) : (
             (search || lines.length === 0) && (
-              <ul className="divide-y divide-arcilla rounded-2xl bg-papel ring-1 ring-arcilla">
-                {results.length === 0 && <li className="px-4 py-3 text-sm text-tierra">No hay coincidencias.</li>}
+              <ul className="divide-y divide-line rounded-brand bg-paper ring-1 ring-line">
+                {results.length === 0 && <li className="px-4 py-3 text-sm text-muted">No hay coincidencias.</li>}
                 {results.map((p) => (
                   <li key={p.id}>
                     <button
                       type="button"
                       onClick={() => addLine(p)}
                       disabled={p.stock <= 0}
-                      className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-arcilla-claro disabled:opacity-50"
+                      className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-blush disabled:opacity-50"
                     >
-                      <span className="relative size-10 shrink-0 overflow-hidden rounded-lg bg-arcilla-claro">
+                      <span className="relative size-10 shrink-0 overflow-hidden rounded-lg bg-blush">
                         <ProductImage path={p.product_images[0]?.path} alt="" sizes="40px" />
                       </span>
                       <span className="flex-1">
                         <span className="block font-semibold">{p.name}</span>
-                        <span className="text-sm text-tierra">
+                        <span className="text-sm text-muted">
                           {p.stock <= 0 ? "Sin stock" : `Stock ${p.stock}`}
                           {!p.is_active && " (oculto en la tienda)"}
                         </span>
@@ -161,10 +161,10 @@ export function RegisterSale() {
           {lines.length > 0 && (
             <ul className="flex flex-col gap-3">
               {lines.map((l) => (
-                <li key={l.product.id} className="flex flex-wrap items-end gap-3 rounded-2xl bg-papel p-4 ring-1 ring-arcilla">
+                <li key={l.product.id} className="flex flex-wrap items-end gap-3 rounded-brand bg-paper p-4 ring-1 ring-line">
                   <div className="min-w-40 flex-1">
                     <p className="font-semibold">{l.product.name}</p>
-                    <p className="text-sm text-tierra">Stock {l.product.stock}</p>
+                    <p className="text-sm text-muted">Stock {l.product.stock}</p>
                   </div>
                   <Field label="Cant." className="w-24">
                     {(id) => (
@@ -222,7 +222,7 @@ export function RegisterSale() {
             </Field>
           </div>
           <label className="flex items-center gap-3 text-sm font-semibold">
-            <input type="checkbox" checked={paid} onChange={(e) => setPaid(e.target.checked)} className="size-5 accent-yerba" />
+            <input type="checkbox" checked={paid} onChange={(e) => setPaid(e.target.checked)} className="size-5 accent-orange" />
             Ya está pagada
           </label>
           <Field label="Descuento ($)" hint="Opcional">
@@ -240,13 +240,13 @@ export function RegisterSale() {
             {(id, d) => <Textarea id={id} value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={500} aria-describedby={d} />}
           </Field>
 
-          <div className="rounded-2xl bg-papel p-5 ring-1 ring-arcilla">
-            <div className="flex justify-between text-sm text-tierra">
+          <div className="rounded-brand bg-paper p-5 ring-1 ring-line">
+            <div className="flex justify-between text-sm text-muted">
               <span>Subtotal</span>
               <span className="tabular">{formatPrice(subtotal)}</span>
             </div>
             {discountValue > 0 && (
-              <div className="flex justify-between text-sm text-tierra">
+              <div className="flex justify-between text-sm text-muted">
                 <span>Descuento</span>
                 <span className="tabular">−{formatPrice(discountValue)}</span>
               </div>

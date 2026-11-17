@@ -19,7 +19,7 @@ export function ProductImage({
   const src = productImageUrl(path);
   if (!src) {
     return (
-      <div className={cn("grid size-full place-items-center bg-arcilla-claro text-arcilla", className)}>
+      <div className={cn("grid size-full place-items-center bg-blush-soft text-pink/40", className)}>
         <MateMark className="w-1/3" />
         <span className="sr-only">{alt} (sin foto)</span>
       </div>

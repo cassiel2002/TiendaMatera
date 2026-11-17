@@ -71,7 +71,7 @@ export function Dashboard() {
   return (
     <>
       <PageTitle title="Resumen">
-        <div role="group" aria-label="Período" className="flex gap-1 rounded-full bg-papel p-1 ring-1 ring-arcilla">
+        <div role="group" aria-label="Período" className="flex gap-1 rounded-full bg-paper p-1 ring-1 ring-line">
           {ranges.map((r) => (
             <button
               key={r.key}
@@ -80,7 +80,7 @@ export function Dashboard() {
               onClick={() => setRange(r.key)}
               className={cn(
                 "rounded-full px-3 py-1.5 text-sm font-semibold",
-                range === r.key ? "bg-algarrobo text-papel" : "hover:bg-arcilla-claro",
+                range === r.key ? "bg-plum text-paper" : "hover:bg-blush",
               )}
             >
               {r.label}
@@ -98,7 +98,7 @@ export function Dashboard() {
           {data.pending_orders > 0 && (
             <Link
               href="/admin/pedidos/"
-              className="flex items-center justify-between gap-4 rounded-2xl bg-algarrobo px-5 py-4 text-papel hover:bg-cuero"
+              className="flex items-center justify-between gap-4 rounded-brand bg-plum px-5 py-4 text-paper hover:bg-orange-ink"
             >
               <span className="font-semibold">
                 {data.pending_orders === 1
@@ -109,7 +109,7 @@ export function Dashboard() {
             </Link>
           )}
 
-          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-arcilla ring-1 ring-arcilla lg:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-brand bg-line ring-1 ring-line lg:grid-cols-4">
             <Stat label="Vendido" value={formatPrice(data.revenue)} />
             <Stat label="Ventas" value={String(data.orders)} />
             <Stat label="Unidades" value={String(data.units)} />
@@ -124,7 +124,7 @@ export function Dashboard() {
             />
           </dl>
 
-          <section className="rounded-2xl bg-papel p-5 ring-1 ring-arcilla">
+          <section className="rounded-brand bg-paper p-5 ring-1 ring-line">
             <h2 className="font-sans text-base font-semibold tracking-normal">Vendido por día</h2>
             <SalesChart series={series} />
           </section>
@@ -145,7 +145,7 @@ export function Dashboard() {
                 <Row
                   key={p.id}
                   left={
-                    <Link className="hover:text-cuero" href={`/admin/productos/editar/?id=${p.id}`}>
+                    <Link className="hover:text-orange-ink" href={`/admin/productos/editar/?id=${p.id}`}>
                       {p.name}
                     </Link>
                   }
@@ -167,19 +167,19 @@ export function Dashboard() {
 
 function Stat({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
-    <div className="bg-papel p-5">
-      <dt className="text-sm text-tierra">{label}</dt>
+    <div className="bg-paper p-5">
+      <dt className="text-sm text-muted">{label}</dt>
       <dd className="tabular mt-1 font-display text-3xl font-bold">{value}</dd>
-      {note && <dd className="mt-1 text-xs text-tierra">{note}</dd>}
+      {note && <dd className="mt-1 text-xs text-muted">{note}</dd>}
     </div>
   );
 }
 
 function ListCard({ title, empty, children }: { title: string; empty: string; children: React.ReactNode[] }) {
   return (
-    <section className="rounded-2xl bg-papel p-5 ring-1 ring-arcilla">
+    <section className="rounded-brand bg-paper p-5 ring-1 ring-line">
       <h2 className="font-sans text-base font-semibold tracking-normal">{title}</h2>
-      {children.length === 0 ? <p className="mt-3 text-sm text-tierra">{empty}</p> : <ul className="mt-3 divide-y divide-arcilla">{children}</ul>}
+      {children.length === 0 ? <p className="mt-3 text-sm text-muted">{empty}</p> : <ul className="mt-3 divide-y divide-line">{children}</ul>}
     </section>
   );
 }
@@ -188,7 +188,7 @@ function Row({ left, right, strong }: { left: React.ReactNode; right: string; st
   return (
     <li className="flex items-baseline justify-between gap-3 py-2 text-sm">
       <span className="min-w-0 truncate">{left}</span>
-      <span className={cn("tabular shrink-0", strong ? "font-semibold text-alerta" : "text-tierra")}>{right}</span>
+      <span className={cn("tabular shrink-0", strong ? "font-semibold text-alerta" : "text-muted")}>{right}</span>
     </li>
   );
 }
@@ -202,18 +202,18 @@ function SalesChart({ series }: { series: { day: string; revenue: number; orders
   const labelEvery = Math.ceil(series.length / 8);
 
   if (series.every((d) => d.revenue === 0)) {
-    return <p className="py-10 text-sm text-tierra">Todavía no hay ventas en este período.</p>;
+    return <p className="py-10 text-sm text-muted">Todavía no hay ventas en este período.</p>;
   }
 
   return (
     <div className="mt-4">
       <div className="relative">
         {/* línea de base y guía en el máximo */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 border-t border-dashed border-arcilla" aria-hidden />
-        <span className="tabular pointer-events-none absolute -top-2.5 right-0 bg-papel pl-2 text-xs text-tierra" aria-hidden>
+        <div className="pointer-events-none absolute inset-x-0 top-0 border-t border-dashed border-line" aria-hidden />
+        <span className="tabular pointer-events-none absolute -top-2.5 right-0 bg-paper pl-2 text-xs text-muted" aria-hidden>
           {formatPrice(max)}
         </span>
-        <div className="flex h-48 items-end gap-0.5 border-b border-algarrobo/30" onMouseLeave={() => setActive(null)}>
+        <div className="flex h-48 items-end gap-0.5 border-b border-plum/30" onMouseLeave={() => setActive(null)}>
           {series.map((d, i) => {
             const date = new Date(`${d.day}T00:00:00Z`);
             return (
@@ -228,14 +228,14 @@ function SalesChart({ series }: { series: { day: string; revenue: number; orders
               >
                 <span
                   className={cn(
-                    "block w-full max-w-6 rounded-t-[4px] bg-cuero transition-opacity",
+                    "block w-full max-w-6 rounded-t-[4px] bg-orange transition-opacity",
                     active !== null && active !== i && "opacity-45",
                     d.revenue === 0 && "bg-transparent",
                   )}
                   style={{ height: `${(d.revenue / max) * 100}%` }}
                 />
                 {active === i && (
-                  <span className="tabular pointer-events-none absolute bottom-full z-10 mb-2 whitespace-nowrap rounded-lg bg-algarrobo px-3 py-2 text-left text-xs text-papel shadow-lg">
+                  <span className="tabular pointer-events-none absolute bottom-full z-10 mb-2 whitespace-nowrap rounded-lg bg-plum px-3 py-2 text-left text-xs text-paper shadow-lg">
                     <span className="block font-semibold">{dayLabel.format(date)}</span>
                     {formatPrice(d.revenue)} · {d.orders} {d.orders === 1 ? "venta" : "ventas"}
                   </span>
@@ -245,7 +245,7 @@ function SalesChart({ series }: { series: { day: string; revenue: number; orders
           })}
         </div>
       </div>
-      <div className="mt-2 flex gap-0.5 text-[11px] text-tierra" aria-hidden>
+      <div className="mt-2 flex gap-0.5 text-[11px] text-muted" aria-hidden>
         {series.map((d, i) => (
           <span key={d.day} className="flex-1 text-center">
             {i % labelEvery === 0 ? dayLabel.format(new Date(`${d.day}T00:00:00Z`)) : ""}
@@ -253,10 +253,10 @@ function SalesChart({ series }: { series: { day: string; revenue: number; orders
         ))}
       </div>
       <details className="mt-4 text-sm">
-        <summary className="cursor-pointer text-tierra">Ver como tabla</summary>
+        <summary className="cursor-pointer text-muted">Ver como tabla</summary>
         <table className="tabular mt-2 w-full max-w-md text-left">
           <thead>
-            <tr className="text-tierra">
+            <tr className="text-muted">
               <th className="py-1 font-medium">Día</th>
               <th className="py-1 text-right font-medium">Ventas</th>
               <th className="py-1 text-right font-medium">Vendido</th>
@@ -266,7 +266,7 @@ function SalesChart({ series }: { series: { day: string; revenue: number; orders
             {series
               .filter((d) => d.orders > 0)
               .map((d) => (
-                <tr key={d.day} className="border-t border-arcilla">
+                <tr key={d.day} className="border-t border-line">
                   <td className="py-1">{dayLabel.format(new Date(`${d.day}T00:00:00Z`))}</td>
                   <td className="py-1 text-right">{d.orders}</td>
                   <td className="py-1 text-right">{formatPrice(d.revenue)}</td>

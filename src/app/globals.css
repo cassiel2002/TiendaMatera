@@ -2,62 +2,79 @@
 @import "lenis/dist/lenis.css";
 
 /*
- * Paleta "monte riojano": verde gris de jarilla, madera de algarrobo,
- * cuero (el marrón de la marca, #8B4513) y yerba para las acciones.
+ * Identidad de rinconmate.com.ar (mismos valores que su hoja de estilos):
+ * crema, ciruela, naranja, rosa y verde hoja. Fredoka + Nunito, radio 18px.
+ * Si cambia la web principal, actualizá estos valores y se actualiza toda la tienda.
  */
 @theme {
-  --color-monte: #eceee3;       /* fondo */
-  --color-papel: #f8f8f3;       /* superficies */
-  --color-arcilla: #d9cdb8;     /* bordes, fondo de fotos */
-  --color-arcilla-claro: #e8e0d2;
-  --color-algarrobo: #2a1c12;   /* texto */
-  --color-tierra: #6b5e52;      /* texto secundario */
-  --color-cuero: #8b4513;       /* marca, precios */
-  --color-yerba: #4f5b26;       /* acción principal */
-  --color-yerba-oscuro: #3d4719;
-  --color-alerta: #a3321b;
+  --color-cream: #fff7ef;       /* fondo */
+  --color-paper: #fffdf9;       /* tarjetas */
+  --color-blush: #fbe3ec;       /* fondos rosados, fotos, hover suave */
+  --color-blush-soft: #fff0f5;
+  --color-plum: #6b3f4e;        /* títulos, chips activos */
+  --color-ink: #3f2430;         /* texto */
+  --color-muted: #6d5560;       /* texto secundario */
+  --color-pink: #b06b84;        /* detalles */
+  --color-orange: #ee6a2a;      /* acción principal */
+  --color-orange-ink: #b9461a;  /* precios, etiquetas, hover */
+  --color-mate: #a46542;
+  --color-leaf: #587f31;
+  --color-line: #ead9cc;        /* bordes */
+  --color-alerta: #b42318;
 
-  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fredoka Variable", "Fredoka", system-ui, sans-serif;
+  --font-sans: "Nunito Variable", "Nunito", system-ui, sans-serif;
 
-  --radius-foto: 1.25rem;
+  --radius-brand: 18px;
+  --radius-foto: 18px;
+  --shadow-brand: 0 10px 30px rgba(63, 36, 48, 0.14);
 }
 
 html {
-  background: var(--color-monte);
-  color: var(--color-algarrobo);
+  background: var(--color-cream);
+  color: var(--color-ink);
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   font-family: var(--font-sans);
   font-size: 1rem;
-  line-height: 1.55;
-  text-rendering: optimizeLegibility;
+  line-height: 1.6;
 }
 
 h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-plum);
 }
 
 ::selection {
-  background: var(--color-cuero);
-  color: var(--color-papel);
+  background: var(--color-blush);
+  color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-cuero);
+  outline: 2px solid var(--color-orange-ink);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
-/* Números de precios alineados */
+/* Precios alineados */
 .tabular {
   font-variant-numeric: tabular-nums;
+}
+
+/* Etiqueta chica sobre los títulos, como "NOSOTROS" en la web principal */
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-orange-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {

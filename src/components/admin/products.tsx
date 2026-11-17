@@ -51,7 +51,7 @@ export function Products() {
           <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar por nombre o SKU" />
         </label>
         <label className="flex items-center gap-2 text-sm font-semibold">
-          <input type="checkbox" checked={onlyLow} onChange={(e) => setOnlyLow(e.target.checked)} className="size-5 accent-yerba" />
+          <input type="checkbox" checked={onlyLow} onChange={(e) => setOnlyLow(e.target.checked)} className="size-5 accent-orange" />
           Sólo poco stock
         </label>
       </div>
@@ -61,7 +61,7 @@ export function Products() {
       ) : isLoading ? (
         <Spinner className="size-6" />
       ) : filtered.length === 0 ? (
-        <div className="rounded-2xl bg-papel p-8 ring-1 ring-arcilla">
+        <div className="rounded-brand bg-paper p-8 ring-1 ring-line">
           <p className="font-semibold">{products?.length ? "Ningún producto coincide." : "Todavía no cargaste productos."}</p>
           {!products?.length && (
             <Link href="/admin/productos/editar/" className={buttonClass("primary", "md", "mt-4")}>
@@ -70,9 +70,9 @@ export function Products() {
           )}
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-2xl bg-papel ring-1 ring-arcilla">
+        <div className="overflow-x-auto rounded-brand bg-paper ring-1 ring-line">
           <table className="tabular w-full min-w-[44rem] text-sm">
-            <thead className="text-left text-tierra">
+            <thead className="text-left text-muted">
               <tr>
                 <th className="px-4 py-3 font-medium">Producto</th>
                 <th className="px-4 py-3 font-medium">Categoría</th>
@@ -84,28 +84,28 @@ export function Products() {
             </thead>
             <tbody>
               {filtered.map((p) => (
-                <tr key={p.id} className="border-t border-arcilla">
+                <tr key={p.id} className="border-t border-line">
                   <td className="px-4 py-3">
-                    <Link href={`/admin/productos/editar/?id=${p.id}`} className="flex items-center gap-3 font-semibold hover:text-cuero">
-                      <span className="relative size-11 shrink-0 overflow-hidden rounded-lg bg-arcilla-claro">
+                    <Link href={`/admin/productos/editar/?id=${p.id}`} className="flex items-center gap-3 font-semibold hover:text-orange-ink">
+                      <span className="relative size-11 shrink-0 overflow-hidden rounded-lg bg-blush">
                         <ProductImage path={p.product_images[0]?.path} alt="" sizes="44px" />
                       </span>
                       <span>
                         {p.name}
-                        {p.is_featured && <span className="ml-2 text-xs font-medium text-cuero">destacado</span>}
+                        {p.is_featured && <span className="ml-2 text-xs font-medium text-orange-ink">destacado</span>}
                         {p.product_images.length === 0 && <span className="block text-xs font-normal text-alerta">Sin fotos</span>}
                       </span>
                     </Link>
                   </td>
-                  <td className="px-4 py-3 text-tierra">{(p.category_id && categoryName.get(p.category_id)) || "—"}</td>
+                  <td className="px-4 py-3 text-muted">{(p.category_id && categoryName.get(p.category_id)) || "—"}</td>
                   <td className="px-4 py-3 text-right">{formatPrice(p.price)}</td>
-                  <td className="px-4 py-3 text-right text-tierra">
+                  <td className="px-4 py-3 text-right text-muted">
                     {p.product_costs ? formatPrice(p.product_costs.unit_cost) : "—"}
                   </td>
                   <td
                     className={cn(
                       "px-4 py-3 text-right font-semibold",
-                      p.stock === 0 ? "text-alerta" : p.stock <= LOW_STOCK_THRESHOLD && "text-cuero",
+                      p.stock === 0 ? "text-alerta" : p.stock <= LOW_STOCK_THRESHOLD && "text-orange-ink",
                     )}
                   >
                     {p.stock}
@@ -117,10 +117,10 @@ export function Products() {
                         role="switch"
                         checked={p.is_active}
                         onChange={(e) => toggleActive(p.id, e.target.checked)}
-                        className="size-5 accent-yerba"
+                        className="size-5 accent-orange"
                         aria-label={`Mostrar ${p.name} en la tienda`}
                       />
-                      <span className="text-tierra">{p.is_active ? "Visible" : "Oculto"}</span>
+                      <span className="text-muted">{p.is_active ? "Visible" : "Oculto"}</span>
                     </label>
                   </td>
                 </tr>

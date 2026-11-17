@@ -1,26 +1,30 @@
 import { siteConfig } from "@/lib/config";
+import { LogoIcon } from "./brand-logo";
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-arcilla">
-      <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="mt-24 bg-ink text-cream">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <p className="font-display text-2xl font-bold">{siteConfig.name}</p>
-          <p className="mt-2 max-w-sm text-tierra">
+          <div className="flex items-center gap-3">
+            <LogoIcon size={48} />
+            <p className="font-display text-2xl font-semibold">{siteConfig.name}</p>
+          </div>
+          <p className="mt-3 max-w-sm text-cream/75">
             Cafetería y tienda matera en Villa Sanagasta, La Rioja. Vendemos dentro de la provincia.
           </p>
         </div>
         <div>
-          <p className="font-semibold">Dónde estamos</p>
-          <p className="mt-2 text-tierra">{siteConfig.address}</p>
-          <p className="text-tierra">{siteConfig.hours}</p>
+          <p className="font-display text-lg font-semibold text-blush">Dónde estamos</p>
+          <p className="mt-2 text-cream/75">{siteConfig.address}</p>
+          <p className="text-cream/75">{siteConfig.hours}</p>
         </div>
         <div>
-          <p className="font-semibold">Contacto</p>
-          <ul className="mt-2 space-y-1 text-tierra">
+          <p className="font-display text-lg font-semibold text-blush">Contacto</p>
+          <ul className="mt-2 space-y-1 text-cream/75">
             {siteConfig.whatsappNumber && (
               <li>
-                <a className="hover:text-algarrobo" href={`https://wa.me/${siteConfig.whatsappNumber}`}>
+                <a className="hover:text-white" href={`https://wa.me/${siteConfig.whatsappNumber}`}>
                   WhatsApp
                 </a>
               </li>
@@ -28,7 +32,7 @@ export function Footer() {
             {siteConfig.instagram && (
               <li>
                 <a
-                  className="hover:text-algarrobo"
+                  className="hover:text-white"
                   href={`https://instagram.com/${siteConfig.instagram}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -38,7 +42,7 @@ export function Footer() {
               </li>
             )}
             <li>
-              <a className="hover:text-algarrobo" href={siteConfig.siteUrl}>
+              <a className="hover:text-white" href={`${siteConfig.siteUrl}/`}>
                 rinconmate.com.ar
               </a>
             </li>
