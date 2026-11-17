@@ -28,7 +28,7 @@ export function Header() {
             href={`${siteConfig.siteUrl}/`}
             className="hidden rounded-full px-3 py-2 font-display text-[0.95rem] font-medium text-ink hover:text-orange-ink md:block"
           >
-            Carta
+            Volver a la web
           </a>
           {siteConfig.instagram && (
             <a

@@ -28,10 +28,10 @@ export function Catalog() {
     return products
       .filter((p) => !activeCategory || p.category_id === activeCategory.id)
       .filter((p) => !q || normalize(`${p.name} ${p.description ?? ""}`).includes(q))
-      .sort((a, b) => Number(b.stock > 0) - Number(a.stock > 0)); // sin stock al final
+      // con stock primero, después los destacados; dentro de eso, el orden cargado en el panel
+      .sort((a, b) => Number(b.stock > 0) - Number(a.stock > 0) || Number(b.is_featured) - Number(a.is_featured));
   }, [products, activeCategory, deferredQuery]);
 
-  const featured = !activeCategory && !deferredQuery ? products.filter((p) => p.is_featured && p.stock > 0) : [];
 
   function selectCategory(slug: string | null) {
     const params = new URLSearchParams(searchParams.toString());
@@ -51,11 +51,17 @@ export function Catalog() {
 
   return (
     <section id="catalogo" aria-labelledby="catalogo-title" className="scroll-mt-16">
+      <div className="mx-auto max-w-6xl px-5 pb-6 pt-8 sm:pt-10">
+        <h1 id="catalogo-title" className="text-4xl sm:text-5xl">
+          Tienda matera
+        </h1>
+        <p className="mt-2 max-w-2xl text-muted">
+          Elegí lo que te guste, armá tu pedido y lo coordinamos por WhatsApp. Retiro en Sanagasta o en La Rioja capital,
+          y envíos dentro de la provincia.
+        </p>
+      </div>
       <div className="sticky top-16 z-30 border-b border-line bg-cream/90 py-3 backdrop-blur-md">
         <div className="mx-auto max-w-6xl px-5">
-          <h2 id="catalogo-title" className="sr-only">
-            Catálogo
-          </h2>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div
               className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none]"
@@ -101,21 +107,9 @@ export function Catalog() {
           </Grid>
         ) : (
           <>
-            {featured.length > 0 && (
-              <div className="pt-10">
-                <p className="eyebrow">Destacados</p>
-              <h3 className="mt-1 text-3xl sm:text-4xl">Lo que más sale</h3>
-                <Grid>
-                  {featured.slice(0, 4).map((p, i) => (
-                    <ProductCard key={p.id} product={p} priority={i < 2} />
-                  ))}
-                </Grid>
-              </div>
-            )}
-
-            <div className="pt-12">
+            <div className="pt-8">
               <div className="flex items-baseline justify-between gap-4">
-                <h3 className="text-3xl sm:text-4xl">{activeCategory?.name ?? "Todo el catálogo"}</h3>
+                <h2 className="text-2xl sm:text-3xl">{activeCategory?.name ?? "Todos los productos"}</h2>
                 <p className="tabular text-sm text-muted">
                   {filtered.length} {filtered.length === 1 ? "producto" : "productos"}
                 </p>
@@ -145,7 +139,7 @@ export function Catalog() {
               ) : (
                 <Grid>
                   {filtered.map((p, i) => (
-                    <ProductCard key={p.id} product={p} priority={featured.length === 0 && i < 2} />
+                    <ProductCard key={p.id} product={p} priority={i < 4} />
                   ))}
                 </Grid>
               )}

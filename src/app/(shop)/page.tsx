@@ -1,15 +1,12 @@
 import { Suspense } from "react";
 import { Catalog } from "@/components/shop/catalog";
-import { Hero } from "@/components/shop/hero";
 
+// /productos muestra directamente la tienda (la web del local sigue en rinconmate.com.ar)
 export default function ShopHome() {
   return (
-    <>
-      <Hero />
-      {/* useSearchParams necesita Suspense en un export estático */}
-      <Suspense>
-        <Catalog />
-      </Suspense>
-    </>
+    // useSearchParams necesita Suspense en un export estático
+    <Suspense>
+      <Catalog />
+    </Suspense>
   );
 }

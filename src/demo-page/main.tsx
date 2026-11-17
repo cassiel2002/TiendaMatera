@@ -19,7 +19,6 @@ import { Checkout } from "@/components/shop/checkout";
 import { DemoBanner } from "@/components/shop/demo-banner";
 import { Footer } from "@/components/shop/footer";
 import { Header } from "@/components/shop/header";
-import { Hero } from "@/components/shop/hero";
 import { ProductDetail } from "@/components/shop/product-detail";
 import { SmoothScroll } from "@/components/shop/smooth-scroll";
 import { hashToLocation, useHash } from "./router";
@@ -44,10 +43,7 @@ function ShopView({ pathname, anchor }: { pathname: string; anchor: string | nul
         ) : pathname === "/carrito/" ? (
           <Checkout />
         ) : (
-          <>
-            <Hero />
-            <Catalog />
-          </>
+          <Catalog />
         )}
       </main>
       <Footer />
