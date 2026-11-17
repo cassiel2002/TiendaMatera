@@ -1,4 +1,5 @@
 import { CartDrawer } from "@/components/shop/cart-drawer";
+import { DemoBanner } from "@/components/shop/demo-banner";
 import { Footer } from "@/components/shop/footer";
 import { Header } from "@/components/shop/header";
 import { SmoothScroll } from "@/components/shop/smooth-scroll";
@@ -12,6 +13,7 @@ export default function ShopLayout({ children }: { children: React.ReactNode }) 
       >
         Ir al contenido
       </a>
+      <DemoBanner />
       <Header />
       <main id="contenido" className="min-h-[60dvh]">
         {children}

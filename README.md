@@ -114,6 +114,15 @@ Las fotos se achican en el navegador antes de subirlas (WebP de hasta 1600 px, e
   $$);
   ```
 
+## Demo sin Supabase
+
+Para mostrar la tienda sin conectar nada, hay un modo demo con productos y ventas de prueba en memoria (se reinicia al recargar). El panel entra con `demo@rinconmate.com.ar` / `demo1234`, que sólo funcionan en la demo.
+
+- `npm run build:demo-page`: genera `demo-page/index.html`, **un solo archivo** con todo adentro (navegación por `#`). Es el que se puede abrir o compartir en cualquier lado.
+- `npm run build:demo`: genera `out-demo/`, la demo con la misma estructura de carpetas que el sitio real.
+
+El código de la demo (`src/lib/demo`, `src/demo-page`) no entra en `npm run build`.
+
 ## Pruebas
 
 **Base de datos** (44 verificaciones de permisos, stock, validaciones y anti-spam). Necesita un Postgres 15+ local; crea y borra una base temporal:

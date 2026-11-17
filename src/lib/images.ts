@@ -1,4 +1,4 @@
-import { getSupabaseUrl } from "./supabase";
+import { getSupabaseUrl, IS_DEMO } from "./supabase";
 
 export const PRODUCT_IMAGES_BUCKET = "product-images";
 const MAX_INPUT_BYTES = 20 * 1024 * 1024;
@@ -6,6 +6,10 @@ const ACCEPTED_INPUT = ["image/jpeg", "image/png", "image/webp", "image/heic", "
 
 export function productImageUrl(path: string | null | undefined): string | null {
   if (!path) return null;
+  if (IS_DEMO) {
+    const uploaded = (globalThis as { __rdmDemoImages?: Map<string, string> }).__rdmDemoImages;
+    return uploaded?.get(path) ?? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/${path}`;
+  }
   const encoded = path.split("/").map(encodeURIComponent).join("/");
   return `${getSupabaseUrl()}/storage/v1/object/public/${PRODUCT_IMAGES_BUCKET}/${encoded}`;
 }

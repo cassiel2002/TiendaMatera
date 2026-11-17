@@ -118,7 +118,7 @@ export function Dashboard() {
               value={formatPrice(profit)}
               note={
                 data.items_without_cost > 0
-                  ? `${data.items_without_cost} ítems sin costo cargado: la ganancia real es menor.`
+                  ? `${data.items_without_cost} ${data.items_without_cost === 1 ? "ítem" : "ítems"} sin costo cargado: la ganancia real es menor.`
                   : `Ticket promedio ${formatPrice(data.avg_ticket)}`
               }
             />

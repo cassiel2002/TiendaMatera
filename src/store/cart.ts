@@ -1,10 +1,30 @@
 "use client";
 
 import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware";
+import { createJSONStorage, persist, type StateStorage } from "zustand/middleware";
 import type { Product } from "@/lib/types";
 
 export const MAX_QTY_PER_ITEM = 50; // mismo límite que create_order
+
+/**
+ * localStorage si está disponible; si no (navegación privada, iframes con
+ * sandbox, prerender), memoria: el carrito funciona igual, sólo que no se guarda.
+ */
+function safeStorage(): StateStorage {
+  try {
+    const s = window.localStorage;
+    s.setItem("__rdm", "1");
+    s.removeItem("__rdm");
+    return s;
+  } catch {
+    const memory = new Map<string, string>();
+    return {
+      getItem: (k) => memory.get(k) ?? null,
+      setItem: (k, v) => void memory.set(k, v),
+      removeItem: (k) => void memory.delete(k),
+    };
+  }
+}
 
 export interface CartItem {
   productId: string;
@@ -104,7 +124,7 @@ export const useCart = create<CartState>()(
     }),
     {
       name: "rdm-cart-v1",
-      storage: createJSONStorage(() => localStorage),
+      storage: createJSONStorage(safeStorage),
       partialize: (state) => ({ items: state.items }),
       skipHydration: true, // se rehidrata en el cliente (evita diferencias con el HTML estático)
     },

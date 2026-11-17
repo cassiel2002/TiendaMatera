@@ -6,7 +6,8 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useIsAdmin, useSession } from "@/lib/admin";
 import { toUserMessage } from "@/lib/errors";
-import { getSupabase, isSupabaseConfigured } from "@/lib/supabase";
+import { DEMO_LOGIN } from "@/lib/demo/credentials";
+import { getSupabase, IS_DEMO, isSupabaseConfigured } from "@/lib/supabase";
 import { Button, cn, Field, Input, Spinner } from "@/components/ui/primitives";
 import { Toaster } from "./toaster";
 import { LogoFull, LogoIcon } from "@/components/shop/brand-logo";
@@ -119,8 +120,10 @@ function AdminShell({ email, children }: { email: string; children: ReactNode })
 }
 
 function LoginForm() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  // Comparación directa (no IS_DEMO) para que el build real descarte las credenciales de la demo.
+  const demo = process.env.NEXT_PUBLIC_DEMO === "1";
+  const [email, setEmail] = useState(demo ? DEMO_LOGIN.email : "");
+  const [password, setPassword] = useState(demo ? DEMO_LOGIN.password : "");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -139,6 +142,11 @@ function LoginForm() {
         <LogoFull className="mx-auto mb-4 h-auto w-28 rounded-xl" priority />
         <h1 className="text-center text-3xl">Panel del Rincón</h1>
         <p className="mt-2 text-center text-sm text-muted">Ingresá con tu usuario de administración.</p>
+        {IS_DEMO && (
+          <p className="mt-4 rounded-xl bg-blush-soft px-4 py-3 text-center text-sm text-plum">
+            Demo: los datos ya están cargados. Tocá <strong>Ingresar</strong>.
+          </p>
+        )}
         <div className="mt-6 flex flex-col gap-4">
           <Field label="Email">
             {(id) => (

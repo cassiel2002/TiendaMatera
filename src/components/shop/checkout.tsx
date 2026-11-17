@@ -8,7 +8,7 @@ import { fetchProducts } from "@/lib/catalog";
 import { deliveryOptions, siteConfig, webPaymentOptions } from "@/lib/config";
 import { toUserMessage } from "@/lib/errors";
 import { formatPrice } from "@/lib/format";
-import { getSupabase } from "@/lib/supabase";
+import { getSupabase, IS_DEMO } from "@/lib/supabase";
 import type { CreateOrderResult, DeliveryMethod, PaymentMethod } from "@/lib/types";
 import { buildOrderMessage, whatsappUrl } from "@/lib/whatsapp";
 import { cartSubtotal, useCart, whenCartHydrated } from "@/store/cart";
@@ -167,7 +167,8 @@ export function Checkout() {
       );
       clear();
       setSent({ code: result.code, url });
-      window.location.assign(url);
+      // En la demo no salimos de la página: los datos de prueba viven en memoria.
+      if (!IS_DEMO) window.location.assign(url);
     } catch (err) {
       const message = toUserMessage(err);
       setFormError(message);
@@ -200,10 +201,12 @@ export function Checkout() {
             </p>
           )}
           <p className="mt-2 text-muted">
-            Te abrimos WhatsApp con el detalle. Mandá el mensaje y te respondemos para coordinar la entrega y el pago.
+            {IS_DEMO
+              ? "En la tienda real se abre WhatsApp con el detalle del pedido. Acá podés verlo en el panel, en Pedidos y ventas."
+              : "Te abrimos WhatsApp con el detalle. Mandá el mensaje y te respondemos para coordinar la entrega y el pago."}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={sent.url} className={buttonClass("primary", "lg")}>
+            <a href={sent.url} target="_blank" rel="noopener noreferrer" className={buttonClass("primary", "lg")}>
               Abrir WhatsApp
             </a>
             <Link href="/" className={buttonClass("secondary", "lg")}>
