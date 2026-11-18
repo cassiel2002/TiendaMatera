@@ -1,0 +1,5 @@
+# Paquetes a los que pnpm les permite correr scripts de instalación
+# (descargan/verifican binarios nativos). El resto queda bloqueado por seguridad.
+onlyBuiltDependencies:
+  - esbuild
+  - "@parcel/watcher"

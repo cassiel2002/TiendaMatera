@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 /**
- * Export estático: `npm run build` genera la carpeta `out/`, que se sube a
+ * Export estático: `pnpm build` genera la carpeta `out/`, que se sube a
  * Hostinger dentro de `public_html/productos/`.
  *
  * Si algún día pasan a una Web App de Node en Hostinger, se puede quitar
@@ -11,7 +11,7 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "/productos";
 
 const nextConfig: NextConfig = {
   output: "export",
-  // La demo se genera aparte (npm run build:demo) para no pisar la carpeta out/
+  // La demo se genera aparte (pnpm build:demo) para no pisar la carpeta out/
   distDir: process.env.NEXT_PUBLIC_DEMO === "1" ? "out-demo" : undefined,
   basePath: basePath || undefined,
   trailingSlash: true, // genera carpeta/index.html: Apache lo sirve sin reglas extra

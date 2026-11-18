@@ -1,5 +1,5 @@
 // Genera demo-page/index.html: la demo completa en UN solo archivo HTML
-// (JS, CSS e imágenes adentro). Uso: npm run build:demo-page
+// (JS, CSS e imágenes adentro). Uso: pnpm build:demo-page
 import { build } from "esbuild";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -42,11 +42,12 @@ const js = await build({
 });
 
 const cssFile = path.join(outDir, ".styles.css");
-execFileSync(
-  process.platform === "win32" ? "npx.cmd" : "npx",
-  ["@tailwindcss/cli", "-i", "src/app/globals.css", "-o", cssFile, "--minify"],
-  { cwd: root, stdio: "inherit", shell: process.platform === "win32" },
-);
+// CLI de Tailwind ejecutado con node directamente (independiente del gestor de paquetes)
+const tailwindBin = path.join(root, "node_modules", "@tailwindcss", "cli", "dist", "index.mjs");
+execFileSync(process.execPath, [tailwindBin, "-i", "src/app/globals.css", "-o", cssFile, "--minify"], {
+  cwd: root,
+  stdio: "inherit",
+});
 const css = readFileSync(cssFile, "utf8");
 
 // Fuentes embebidas (sólo el set latino: alcanza para español)

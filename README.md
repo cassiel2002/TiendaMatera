@@ -51,8 +51,8 @@ Completá `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` y `
 ### 3. Correr en tu compu
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 Abrí http://localhost:3000/productos (tienda) y http://localhost:3000/productos/admin (panel).
@@ -60,7 +60,7 @@ Abrí http://localhost:3000/productos (tienda) y http://localhost:3000/productos
 ### 4. Publicar en Hostinger
 
 ```bash
-npm run build
+pnpm build
 ```
 
 Eso genera `out/`. En Hostinger → **Administrador de archivos**:
@@ -71,7 +71,7 @@ Eso genera `out/`. En Hostinger → **Administrador de archivos**:
 
 > **Cuidado al actualizar el sitio principal:** si al subir la web de la carta borrás todo `public_html`, se borra también la tienda. Borrá sólo los archivos del sitio principal o volvé a subir `productos/` después.
 
-Las fotos, productos, precios y stock **no necesitan un build nuevo**: se leen de Supabase al abrir la página. Sólo tenés que volver a hacer `npm run build` y subir si cambiás el código, el número de WhatsApp u otra variable de entorno.
+Las fotos, productos, precios y stock **no necesitan un build nuevo**: se leen de Supabase al abrir la página. Sólo tenés que volver a hacer `pnpm build` y subir si cambiás el código, el número de WhatsApp u otra variable de entorno.
 
 ### 5. Instagram
 
@@ -118,20 +118,20 @@ Las fotos se achican en el navegador antes de subirlas (WebP de hasta 1600 px, e
 
 Para mostrar la tienda sin conectar nada, hay un modo demo con productos y ventas de prueba en memoria (se reinicia al recargar). El panel entra con `demo@rinconmate.com.ar` / `demo1234`, que sólo funcionan en la demo.
 
-- `npm run build:demo-page`: genera `demo-page/index.html`, **un solo archivo** con todo adentro (navegación por `#`). Es el que se puede abrir o compartir en cualquier lado.
-- `npm run build:demo`: genera `out-demo/`, la demo con la misma estructura de carpetas que el sitio real.
+- `pnpm build:demo-page`: genera `demo-page/index.html`, **un solo archivo** con todo adentro (navegación por `#`). Es el que se puede abrir o compartir en cualquier lado.
+- `pnpm build:demo`: genera `out-demo/`, la demo con la misma estructura de carpetas que el sitio real.
 
-El código de la demo (`src/lib/demo`, `src/demo-page`) no entra en `npm run build`.
+El código de la demo (`src/lib/demo`, `src/demo-page`) no entra en `pnpm build`.
 
 ## Pruebas
 
 **Base de datos** (44 verificaciones de permisos, stock, validaciones y anti-spam). Necesita un Postgres 15+ local; crea y borra una base temporal:
 
 ```bash
-PGHOST=localhost PGUSER=postgres npm run test:db
+PGHOST=localhost PGUSER=postgres pnpm test:db
 ```
 
-**Frontend:** `npm run lint`, `npm run typecheck` y `npm run build`.
+**Frontend:** `pnpm lint`, `pnpm typecheck` y `pnpm build`.
 
 ## Estructura
 
