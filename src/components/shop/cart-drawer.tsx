@@ -7,6 +7,7 @@ import { useEffect, useRef } from "react";
 import { formatPrice } from "@/lib/format";
 import { cartSubtotal, useCart } from "@/store/cart";
 import { buttonClass, QuantityStepper } from "@/components/ui/primitives";
+import { viewCart } from "@/lib/analytics";
 import { ProductImage } from "./product-image";
 
 export function CartDrawer() {
@@ -17,6 +18,12 @@ export function CartDrawer() {
 
   useEffect(() => {
     if (!isOpen) return;
+    
+    // Track view_cart cuando se abre el drawer con items
+    if (items.length > 0) {
+      viewCart(items);
+    }
+    
     const previouslyFocused = document.activeElement as HTMLElement | null;
     lenis?.stop();
     document.documentElement.style.overflow = "hidden";
@@ -29,7 +36,7 @@ export function CartDrawer() {
       lenis?.start();
       previouslyFocused?.focus?.();
     };
-  }, [isOpen, close, lenis]);
+  }, [isOpen, close, lenis, items]);
 
   return (
     <AnimatePresence>

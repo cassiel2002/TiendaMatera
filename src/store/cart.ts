@@ -3,6 +3,7 @@
 import { create } from "zustand";
 import { createJSONStorage, persist, type StateStorage } from "zustand/middleware";
 import type { Product } from "@/lib/types";
+import { addToCart, removeFromCart } from "@/lib/analytics";
 
 export const MAX_QTY_PER_ITEM = 50; // mismo límite que create_order
 
@@ -66,6 +67,7 @@ export const useCart = create<CartState>()(
           const existing = state.items.find((i) => i.productId === product.id);
           const nextQty = clampQty((existing?.quantity ?? 0) + quantity, product.stock);
           if (nextQty === 0) return state;
+          
           const item: CartItem = {
             productId: product.id,
             slug: product.slug,
@@ -75,6 +77,13 @@ export const useCart = create<CartState>()(
             quantity: nextQty,
             stock: product.stock,
           };
+          
+          // Track el delta que se agregó
+          const actualAdded = existing ? nextQty - existing.quantity : nextQty;
+          if (actualAdded > 0) {
+            addToCart(product, actualAdded);
+          }
+          
           return {
             items: existing
               ? state.items.map((i) => (i.productId === product.id ? item : i))
@@ -83,13 +92,44 @@ export const useCart = create<CartState>()(
         }),
 
       setQuantity: (productId, quantity) =>
-        set((state) => ({
-          items: state.items
-            .map((i) => (i.productId === productId ? { ...i, quantity: clampQty(quantity, i.stock) } : i))
-            .filter((i) => i.quantity > 0),
-        })),
+        set((state) => {
+          const existing = state.items.find((i) => i.productId === productId);
+          if (!existing) return state;
+          
+          const newQty = clampQty(quantity, existing.stock);
+          const delta = newQty - existing.quantity;
+          
+          // Track el cambio
+          if (delta > 0) {
+            // Se agregó cantidad
+            addToCart(
+              {
+                slug: existing.slug,
+                name: existing.name,
+                price: existing.price,
+              },
+              delta
+            );
+          } else if (delta < 0) {
+            // Se quitó cantidad
+            removeFromCart(existing.productId, existing.name, existing.price, Math.abs(delta));
+          }
+          
+          return {
+            items: state.items
+              .map((i) => (i.productId === productId ? { ...i, quantity: newQty } : i))
+              .filter((i) => i.quantity > 0),
+          };
+        }),
 
-      remove: (productId) => set((state) => ({ items: state.items.filter((i) => i.productId !== productId) })),
+      remove: (productId) => 
+        set((state) => {
+          const item = state.items.find((i) => i.productId === productId);
+          if (item) {
+            removeFromCart(item.productId, item.name, item.price, item.quantity);
+          }
+          return { items: state.items.filter((i) => i.productId !== productId) };
+        }),
 
       clear: () => set({ items: [] }),
 

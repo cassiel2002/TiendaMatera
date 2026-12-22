@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { siteConfig } from "@/lib/config";
 import { LogoIcon } from "./brand-logo";
 
@@ -12,6 +13,12 @@ export function Footer() {
           </div>
           <p className="mt-3 max-w-sm text-cream/75">
             Cafetería y tienda matera en Villa Sanagasta, La Rioja. Vendemos dentro de la provincia.
+          </p>
+          <p className="mt-4 max-w-sm text-sm text-cream/60">
+            No compartimos tus datos de contacto.{" "}
+            <Link href="/privacidad" className="underline underline-offset-4 hover:text-cream/80">
+              Ver más
+            </Link>
           </p>
         </div>
         <div>
@@ -44,6 +51,11 @@ export function Footer() {
             <li>
               <a className="hover:text-white" href={`${siteConfig.siteUrl}/`}>
                 rinconmate.com.ar
+              </a>
+            </li>
+            <li>
+              <a className="text-cream/40 hover:text-cream/60" href={`${siteConfig.basePath}/admin/`}>
+                Staff
               </a>
             </li>
           </ul>

@@ -75,6 +75,10 @@ export interface Order {
   discount: number;
   total: number;
   stock_applied: boolean;
+  utm_source: string | null;
+  utm_medium: string | null;
+  utm_campaign: string | null;
+  referrer_domain: string | null;
   created_at: string;
   confirmed_at: string | null;
   completed_at: string | null;
@@ -98,6 +102,7 @@ export interface DashboardStats {
   pending_orders: number;
   by_day: { day: string; revenue: number; orders: number }[];
   by_channel: { channel: OrderChannel; revenue: number; orders: number }[];
+  by_source: { source: string; revenue: number; orders: number }[];
   top_products: { name: string; units: number; revenue: number }[];
   low_stock: { id: string; name: string; stock: number }[];
 }

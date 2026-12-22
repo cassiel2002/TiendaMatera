@@ -5,12 +5,13 @@ import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { useCategories, useProduct } from "@/lib/catalog";
-import { LOW_STOCK_THRESHOLD, siteConfig } from "@/lib/config";
+import { siteConfig } from "@/lib/config";
 import { toUserMessage } from "@/lib/errors";
 import { formatPrice } from "@/lib/format";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { useCart } from "@/store/cart";
 import { Button, buttonClass, cn, QuantityStepper } from "@/components/ui/primitives";
+import { viewItem } from "@/lib/analytics";
 import { ProductImage } from "./product-image";
 
 export function ProductDetail() {
@@ -24,7 +25,10 @@ export function ProductDetail() {
   const [imageIndex, setImageIndex] = useState(0);
 
   useEffect(() => {
-    if (product) document.title = `${product.name} | ${siteConfig.shopName} ${siteConfig.name}`;
+    if (product) {
+      document.title = `${product.name} | ${siteConfig.shopName} ${siteConfig.name}`;
+      viewItem(product);
+    }
   }, [product]);
 
   if (!slug || (!isLoading && !error && !product)) {
@@ -138,11 +142,7 @@ export function ProductDetail() {
           <p className="mt-2 text-sm text-muted">
             {soldOut
               ? "Sin stock por ahora. Escribinos y te avisamos cuando vuelva."
-              : product.stock <= LOW_STOCK_THRESHOLD
-                ? product.stock === 1
-                  ? "Queda 1 unidad."
-                  : `Quedan ${product.stock} unidades.`
-                : "Disponible."}
+              : "Disponible"}
           </p>
 
           {product.description && (
@@ -174,11 +174,15 @@ export function ProductDetail() {
             </p>
           )}
 
+          <p className="mt-6 text-sm text-muted">
+            💳 Efectivo/Transferencia: precio de lista • Tarjeta: +10%
+          </p>
+
           <a
             href={whatsappUrl(`¡Hola! Tengo una consulta sobre "${product.name}": ${productUrl}`)}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 inline-block font-display font-semibold text-leaf underline underline-offset-4 hover:text-ink"
+            className="mt-6 inline-block font-display font-semibold text-leaf underline underline-offset-4 hover:text-ink"
           >
             Consultar por WhatsApp
           </a>

@@ -1,9 +1,16 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
+import { Suspense } from "react";
 import "@fontsource-variable/fredoka/index.css";
 import "@fontsource-variable/nunito/index.css";
 import "./globals.css";
 import { Providers } from "@/components/providers";
+import { AnalyticsPageView } from "@/components/analytics-page-view";
 import { siteConfig } from "@/lib/config";
+import { IS_DEMO } from "@/lib/supabase";
+
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+const enableGA = !IS_DEMO && GA_ID;
 
 const description =
   "Mates, despolvilladores y accesorios del Rincón del Mate, en Villa Sanagasta. Armá tu pedido y coordinalo por WhatsApp.";
@@ -38,8 +45,33 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="es-AR">
       <body className="min-h-dvh antialiased">
+        <Suspense fallback={null}>
+          <AnalyticsPageView />
+        </Suspense>
         <Providers>{children}</Providers>
       </body>
+      {enableGA && (
+        <>
+          <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+          <Script id="gtag-init" strategy="afterInteractive">
+            {`
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              
+              // Desactivar GA en rutas admin desde la carga inicial
+              const isAdmin = window.location.pathname.startsWith('${siteConfig.basePath}/admin');
+              if (isAdmin) {
+                window['ga-disable-${GA_ID}'] = true;
+              }
+              
+              gtag('config', '${GA_ID}', {
+                send_page_view: false
+              });
+            `}
+          </Script>
+        </>
+      )}
     </html>
   );
 }

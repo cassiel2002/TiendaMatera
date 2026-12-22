@@ -1,4 +1,4 @@
-import { deliveryLabels, paymentLabels, siteConfig } from "./config";
+import { siteConfig } from "./config";
 import { formatPrice } from "./format";
 import type { DeliveryMethod, PaymentMethod } from "./types";
 
@@ -26,14 +26,10 @@ export function buildOrderMessage(order: WhatsAppOrder): string {
   lines.push("");
   lines.push(`*Total: ${formatPrice(order.total)}*`);
   lines.push("");
+  lines.push(`💳 _Efectivo/Transferencia: precio de lista_`);
+  lines.push(`_Tarjeta: +10%_`);
+  lines.push("");
   lines.push(`Nombre: ${order.customer.name}`);
-  lines.push(`Entrega: ${deliveryLabels[order.customer.delivery_method]}`);
-  if (order.customer.delivery_method === "delivery" && order.customer.address) {
-    lines.push(`Dirección: ${order.customer.address}`);
-  }
-  if (order.customer.payment_method) {
-    lines.push(`Pago: ${paymentLabels[order.customer.payment_method]}`);
-  }
   if (order.customer.notes) lines.push(`Nota: ${order.customer.notes}`);
   return lines.join("\n");
 }

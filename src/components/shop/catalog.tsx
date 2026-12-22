@@ -1,11 +1,13 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useDeferredValue, useMemo, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { useCatalog } from "@/lib/catalog";
 import { toUserMessage } from "@/lib/errors";
 import { isSupabaseConfigured } from "@/lib/supabase";
 import { Button, cn } from "@/components/ui/primitives";
+import { viewItemList } from "@/lib/analytics";
 import { ProductCard, ProductCardSkeleton } from "./product-card";
 
 function normalize(text: string) {
@@ -32,6 +34,13 @@ export function Catalog() {
       .sort((a, b) => Number(b.stock > 0) - Number(a.stock > 0) || Number(b.is_featured) - Number(a.is_featured));
   }, [products, activeCategory, deferredQuery]);
 
+  // Track view_item_list cuando cambia la lista filtrada
+  useEffect(() => {
+    if (filtered.length > 0) {
+      viewItemList(filtered, activeCategory?.name ?? "Todo");
+    }
+  }, [filtered, activeCategory]);
+
 
   function selectCategory(slug: string | null) {
     const params = new URLSearchParams(searchParams.toString());
@@ -56,8 +65,7 @@ export function Catalog() {
           Tienda matera
         </h1>
         <p className="mt-2 max-w-2xl text-muted">
-          Elegí lo que te guste, armá tu pedido y lo coordinamos por WhatsApp. Retiro en Sanagasta o en La Rioja capital,
-          y envíos dentro de la provincia.
+          Elegí lo que te guste, armá tu pedido y lo coordinamos por WhatsApp.
         </p>
       </div>
       <div className="sticky top-16 z-30 border-b border-line bg-cream/90 py-3 backdrop-blur-md">
@@ -100,14 +108,23 @@ export function Catalog() {
             </Button>
           </Notice>
         ) : isLoading ? (
-          <Grid>
-            {Array.from({ length: 8 }, (_, i) => (
-              <ProductCardSkeleton key={i} />
-            ))}
-          </Grid>
+          <div className="pt-8">
+            <Grid>
+              {Array.from({ length: 8 }, (_, i) => (
+                <ProductCardSkeleton key={i} />
+              ))}
+            </Grid>
+          </div>
         ) : (
-          <>
-            <div className="pt-8">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeCategory?.id ?? "all"}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.3, ease: "easeInOut" }}
+              className="pt-8"
+            >
               <div className="flex items-baseline justify-between gap-4">
                 <h2 className="text-2xl sm:text-3xl">{activeCategory?.name ?? "Todos los productos"}</h2>
                 <p className="tabular text-sm text-muted">
@@ -143,8 +160,8 @@ export function Catalog() {
                   ))}
                 </Grid>
               )}
-            </div>
-          </>
+            </motion.div>
+          </AnimatePresence>
         )}
       </div>
     </section>

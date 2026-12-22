@@ -135,6 +135,17 @@ export function useUpdateOrderPayment() {
   });
 }
 
+export function useDeleteOrder() {
+  const invalidate = useInvalidateAdmin();
+  return useMutation({
+    mutationFn: async (orderId: string) => {
+      const { error } = await getSupabase().rpc("delete_order", { p_order_id: orderId });
+      if (error) throw error;
+    },
+    onSettled: invalidate,
+  });
+}
+
 export interface SaleInput {
   items: { product_id: string; quantity: number; unit_price: number }[];
   channel: Exclude<OrderChannel, "web">;

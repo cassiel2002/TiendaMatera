@@ -140,6 +140,14 @@ export function Dashboard() {
                 <Row key={c.channel} left={channelLabels[c.channel]} right={`${c.orders} · ${formatPrice(c.revenue)}`} />
               ))}
             </ListCard>
+            <ListCard title="Por origen" empty="Sin ventas en este período.">
+              {data.by_source.map((s) => (
+                <Row key={s.source} left={s.source} right={`${s.orders} · ${formatPrice(s.revenue)}`} />
+              ))}
+            </ListCard>
+          </div>
+
+          <div className="grid gap-8 lg:grid-cols-3">
             <ListCard title="Poco stock" empty="Todo con stock suficiente.">
               {data.low_stock.map((p) => (
                 <Row

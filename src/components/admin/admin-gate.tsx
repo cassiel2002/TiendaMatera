@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion, AnimatePresence } from "motion/react";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useIsAdmin, useSession } from "@/lib/admin";
@@ -113,7 +114,19 @@ function AdminShell({ email, children }: { email: string; children: ReactNode })
           </button>
         </div>
       </aside>
-      <main className="min-w-0 px-5 py-8 md:px-10">{children}</main>
+      <main className="min-w-0 px-5 py-8 md:px-10">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={normalized}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.25, ease: "easeInOut" }}
+          >
+            {children}
+          </motion.div>
+        </AnimatePresence>
+      </main>
       <Toaster />
     </div>
   );
@@ -173,6 +186,9 @@ function LoginForm() {
           <Button type="submit" loading={loading} className="mt-2">
             Ingresar
           </Button>
+          <Link href="/" className="text-center text-sm text-muted hover:text-ink">
+            ← Volver a la tienda
+          </Link>
         </div>
       </form>
     </div>

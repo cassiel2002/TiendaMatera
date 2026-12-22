@@ -43,7 +43,7 @@ export function Header() {
           <button
             type="button"
             onClick={open}
-            className="relative inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-orange pl-4 pr-2 font-display text-[0.95rem] font-semibold text-white shadow-[0_6px_16px_-6px_rgba(238,106,42,0.6)] transition-colors hover:bg-orange-ink"
+            className="relative inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-orange pl-3 pr-2 font-display text-sm font-semibold text-white shadow-[0_6px_16px_-6px_rgba(238,106,42,0.6)] transition-colors hover:bg-orange-ink sm:pl-4 sm:text-[0.95rem]"
             aria-label={`Ver pedido, ${count} ${count === 1 ? "producto" : "productos"}`}
           >
             Tu pedido

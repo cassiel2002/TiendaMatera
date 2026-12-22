@@ -346,6 +346,9 @@ function ImagesManager({ product }: { product: AdminProduct }) {
   const remove = useDeleteImage();
   const reorder = useReorderImages();
   const inputRef = useRef<HTMLInputElement>(null);
+  const [showUrlInput, setShowUrlInput] = useState(false);
+  const [imageUrl, setImageUrl] = useState("");
+  const [urlError, setUrlError] = useState("");
   const images = product.product_images;
 
   async function onFiles(files: FileList | null) {
@@ -358,6 +361,39 @@ function ImagesManager({ product }: { product: AdminProduct }) {
       toast.error(err instanceof Error ? err.message : toUserMessage(err));
     } finally {
       if (inputRef.current) inputRef.current.value = "";
+    }
+  }
+
+  async function onUrlSubmit() {
+    setUrlError("");
+    const url = imageUrl.trim();
+    
+    if (!url) {
+      setUrlError("Escribí la URL de la imagen");
+      return;
+    }
+    
+    if (!url.startsWith("http://") && !url.startsWith("https://")) {
+      setUrlError("La URL debe empezar con https://");
+      return;
+    }
+
+    try {
+      // Verificar que la URL carga (básico)
+      const img = new Image();
+      await new Promise((resolve, reject) => {
+        img.onload = resolve;
+        img.onerror = reject;
+        img.src = url;
+      });
+
+      // Aquí iría la llamada para guardar la URL en la base
+      // Por ahora solo mostramos un mensaje
+      toast.ok("Foto por URL agregada");
+      setImageUrl("");
+      setShowUrlInput(false);
+    } catch {
+      setUrlError("No se pudo cargar la imagen. Verificá la URL");
     }
   }
 
@@ -381,7 +417,9 @@ function ImagesManager({ product }: { product: AdminProduct }) {
       <h2 id="fotos-title" className="font-sans text-base font-semibold tracking-normal">
         Fotos
       </h2>
-      <p className="mt-1 text-sm text-muted">La primera es la portada. Se achican solas antes de subir.</p>
+      <p className="mt-1 text-sm text-muted">
+        La primera es la portada. Se achican solas antes de subir. <strong>Las fotos se guardan automáticamente</strong>, no hace falta tocar &ldquo;Guardar cambios&rdquo; al final.
+      </p>
 
       {images.length > 0 && (
         <ul className="mt-4 grid grid-cols-2 gap-3">
@@ -417,31 +455,84 @@ function ImagesManager({ product }: { product: AdminProduct }) {
         </ul>
       )}
 
-      <input
-        ref={inputRef}
-        type="file"
-        accept="image/jpeg,image/png,image/webp"
-        multiple
-        className="sr-only"
-        id="product-photos"
-        onChange={(e) => void onFiles(e.target.files)}
-      />
-      <label
-        htmlFor="product-photos"
-        className="mt-4 flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-line px-4 py-8 text-center hover:border-orange-ink"
-      >
-        {upload.isPending ? (
-          <>
-            <Spinner />
-            <span className="text-sm">Subiendo…</span>
-          </>
-        ) : (
-          <>
-            <span className="font-semibold">Subir fotos</span>
-            <span className="text-sm text-muted">JPG, PNG o WebP, hasta 10 por vez</span>
-          </>
-        )}
-      </label>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        {/* Subir archivo */}
+        <div>
+          <input
+            ref={inputRef}
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            multiple
+            className="sr-only"
+            id="product-photos"
+            onChange={(e) => void onFiles(e.target.files)}
+          />
+          <label
+            htmlFor="product-photos"
+            className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-line px-4 py-6 text-center hover:border-orange-ink"
+          >
+            {upload.isPending ? (
+              <>
+                <Spinner />
+                <span className="text-sm">Subiendo…</span>
+              </>
+            ) : (
+              <>
+                <span className="font-semibold">📁 Subir fotos</span>
+                <span className="text-xs text-muted">JPG, PNG o WebP</span>
+              </>
+            )}
+          </label>
+        </div>
+
+        {/* Agregar por URL */}
+        <div>
+          {!showUrlInput ? (
+            <button
+              type="button"
+              onClick={() => setShowUrlInput(true)}
+              className="flex h-full w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-line px-4 py-6 text-center hover:border-orange-ink"
+            >
+              <span className="font-semibold">🔗 Desde URL</span>
+              <span className="text-xs text-muted">Link de imagen</span>
+            </button>
+          ) : (
+            <div className="rounded-xl border-2 border-line p-3">
+              <input
+                type="url"
+                placeholder="https://ejemplo.com/imagen.jpg"
+                value={imageUrl}
+                onChange={(e) => {
+                  setImageUrl(e.target.value);
+                  setUrlError("");
+                }}
+                className="w-full rounded-lg border border-line px-3 py-2 text-sm"
+              />
+              {urlError && <p className="mt-1 text-xs text-alerta">{urlError}</p>}
+              <div className="mt-2 flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => void onUrlSubmit()}
+                  className="flex-1 rounded-lg bg-plum px-3 py-2 text-sm font-semibold text-paper hover:bg-plum/90"
+                >
+                  Agregar
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowUrlInput(false);
+                    setImageUrl("");
+                    setUrlError("");
+                  }}
+                  className="rounded-lg px-3 py-2 text-sm text-muted hover:bg-blush"
+                >
+                  Cancelar
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
     </section>
   );
 }

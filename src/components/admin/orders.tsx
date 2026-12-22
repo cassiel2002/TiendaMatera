@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ORDERS_PAGE_SIZE, useOrders, useSetOrderStatus, useUpdateOrderPayment } from "@/lib/admin";
+import { ORDERS_PAGE_SIZE, useDeleteOrder, useOrders, useSetOrderStatus, useUpdateOrderPayment } from "@/lib/admin";
 import { channelLabels, deliveryLabels, paymentLabels, paymentStatusLabels, statusLabels } from "@/lib/config";
 import { toUserMessage } from "@/lib/errors";
 import { formatDateTime, formatPrice } from "@/lib/format";
@@ -109,15 +109,27 @@ export function Orders() {
 
 function OrderCard({ order }: { order: Order }) {
   const [open, setOpen] = useState(order.status === "pending");
-  const [confirming, setConfirming] = useState<OrderStatus | null>(null);
+  const [confirming, setConfirming] = useState<OrderStatus | "delete" | null>(null);
   const setStatus = useSetOrderStatus();
   const setPayment = useUpdateOrderPayment();
+  const deleteOrder = useDeleteOrder();
   const units = order.order_items.reduce((n, i) => n + i.quantity, 0);
 
   async function changeStatus(to: OrderStatus) {
     try {
       await setStatus.mutateAsync({ id: order.id, status: to });
       toast.ok(`${order.code}: ${statusLabels[to].toLowerCase()}.`);
+    } catch (err) {
+      toast.error(toUserMessage(err));
+    } finally {
+      setConfirming(null);
+    }
+  }
+
+  async function handleDelete() {
+    try {
+      await deleteOrder.mutateAsync(order.id);
+      toast.ok(`${order.code} eliminado.`);
     } catch (err) {
       toast.error(toUserMessage(err));
     } finally {
@@ -218,6 +230,17 @@ function OrderCard({ order }: { order: Order }) {
               <dd>
                 {order.payment_method ? paymentLabels[order.payment_method] : "A definir"} ({paymentStatusLabels[order.payment_status].toLowerCase()})
               </dd>
+              {(order.utm_source || order.referrer_domain) && (
+                <>
+                  <dt className="text-muted">Llegó por</dt>
+                  <dd>
+                    {order.utm_source || order.referrer_domain}
+                    {order.utm_medium && ` (${order.utm_medium}`}
+                    {order.utm_campaign && `, ${order.utm_campaign}`}
+                    {order.utm_medium && ')'}
+                  </dd>
+                </>
+              )}
               {order.notes && (
                 <>
                   <dt className="text-muted">Nota</dt>
@@ -270,13 +293,13 @@ function OrderCard({ order }: { order: Order }) {
                     <p className="w-full text-sm">
                       {confirming === "cancelled" && order.stock_applied
                         ? "¿Cancelar? Se devuelve el stock de estos productos."
-                        : `¿Pasar a “${statusLabels[confirming]}”?`}
+                        : `¿Pasar a “${statusLabels[confirming as OrderStatus]}”?`}
                     </p>
                     <Button
                       size="sm"
                       variant={confirming === "cancelled" ? "danger" : "primary"}
                       loading={setStatus.isPending}
-                      onClick={() => void changeStatus(confirming)}
+                      onClick={() => void changeStatus(confirming as OrderStatus)}
                     >
                       Sí, confirmar
                     </Button>
@@ -284,7 +307,7 @@ function OrderCard({ order }: { order: Order }) {
                       Volver
                     </Button>
                   </>
-                ) : (
+                ) : confirming !== "delete" ? (
                   nextActions[order.status].map((a) => (
                     <Button
                       key={a.to}
@@ -296,6 +319,31 @@ function OrderCard({ order }: { order: Order }) {
                       {a.label}
                     </Button>
                   ))
+                ) : null}
+              </div>
+            )}
+
+            {order.status === "cancelled" && (
+              <div className="flex flex-wrap gap-2 border-t border-line pt-4">
+                {confirming === "delete" ? (
+                  <>
+                    <p className="w-full text-sm">¿Eliminar definitivamente este pedido? No se puede deshacer.</p>
+                    <Button
+                      size="sm"
+                      variant="danger"
+                      loading={deleteOrder.isPending}
+                      onClick={() => void handleDelete()}
+                    >
+                      Sí, eliminar
+                    </Button>
+                    <Button size="sm" variant="ghost" onClick={() => setConfirming(null)}>
+                      Cancelar
+                    </Button>
+                  </>
+                ) : (
+                  <Button size="sm" variant="danger" onClick={() => setConfirming("delete")}>
+                    🗑️ Eliminar pedido
+                  </Button>
                 )}
               </div>
             )}
