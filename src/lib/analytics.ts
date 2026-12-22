@@ -18,26 +18,37 @@ declare global {
 
 const CURRENCY = "ARS";
 
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+const BASE_PATH = siteConfig.basePath.replace(/\/$/, "");
+
+/**
+ * Patrón de las rutas del panel. Acepta la ruta con basePath
+ * (window.location.pathname → /productos/admin/pedidos/) y sin basePath
+ * (usePathname() → /admin/pedidos). Sólo coincide con el segmento exacto
+ * "admin": /admin, /admin/ y /admin/... sí; /administrar no.
+ *
+ * Se exporta como string porque el script inline de layout.tsx (que corre
+ * antes de React) usa exactamente el mismo patrón.
+ */
+export const ADMIN_PATH_PATTERN = `^(?:${escapeRegExp(BASE_PATH)})?/admin(?:/|$)`;
+const ADMIN_PATH_RE = new RegExp(ADMIN_PATH_PATTERN);
+
+/** Pura: sirve también fuera del navegador (tests, build). */
+export function isAdminPath(pathname: string): boolean {
+  return ADMIN_PATH_RE.test(pathname);
+}
+
 /**
  * Verifica si una ruta es del panel de administración.
- * @param pathname - Ruta a verificar. Si se omite, usa window.location.pathname
- * @returns true si es ruta de admin
- * 
- * IMPORTANTE: usePathname() devuelve la ruta SIN basePath (/admin/pedidos)
- *            window.location.pathname devuelve CON basePath (/productos/admin/pedidos)
+ * Si se omite `pathname`, usa window.location.pathname.
  */
 export function isAdminRoute(pathname?: string): boolean {
+  if (pathname !== undefined) return isAdminPath(pathname);
   if (typeof window === "undefined") return false;
-  
-  const path = pathname ?? window.location.pathname;
-  
-  // Si la ruta ya incluye el basePath, comparar directamente
-  if (path.startsWith(siteConfig.basePath)) {
-    return path.startsWith(`${siteConfig.basePath}/admin`);
-  }
-  
-  // Si es ruta de Next.js (sin basePath), comparar sin prefijo
-  return path.startsWith("/admin");
+  return isAdminPath(window.location.pathname);
 }
 
 function gtag(...args: unknown[]): void {

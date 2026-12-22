@@ -6,6 +6,7 @@ import "@fontsource-variable/nunito/index.css";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 import { AnalyticsPageView } from "@/components/analytics-page-view";
+import { ADMIN_PATH_PATTERN } from "@/lib/analytics";
 import { siteConfig } from "@/lib/config";
 import { IS_DEMO } from "@/lib/supabase";
 
@@ -52,24 +53,21 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </body>
       {enableGA && (
         <>
-          <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
-          <Script id="gtag-init" strategy="afterInteractive">
+          {/*
+            Se ejecuta antes de hidratar: crea el stub de gtag, apaga GA en el
+            panel y deja el config en la cola ANTES de cualquier evento de React.
+            El patrón de rutas admin es el mismo que usa isAdminRoute().
+          */}
+          <Script id="gtag-init" strategy="beforeInteractive">
             {`
               window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              
-              // Desactivar GA en rutas admin desde la carga inicial
-              const isAdmin = window.location.pathname.startsWith('${siteConfig.basePath}/admin');
-              if (isAdmin) {
-                window['ga-disable-${GA_ID}'] = true;
-              }
-              
-              gtag('config', '${GA_ID}', {
-                send_page_view: false
-              });
+              window.gtag = function(){ window.dataLayer.push(arguments); };
+              window.gtag('js', new Date());
+              window['ga-disable-${GA_ID}'] = new RegExp(${JSON.stringify(ADMIN_PATH_PATTERN)}).test(window.location.pathname);
+              window.gtag('config', '${GA_ID}', { send_page_view: false });
             `}
           </Script>
+          <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
         </>
       )}
     </html>
